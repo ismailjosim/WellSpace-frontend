@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ShoppingBag, Pill, ShieldCheck, Truck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -14,22 +14,24 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { placeMedicineOrder } from "@/services/medicine/medicine.service";
+import {
+  getMedicines,
+  placeMedicineOrder,
+} from "@/services/medicine/medicine.service";
+import MedicineCatalogSelect from "./MedicineCatalogSelect";
+import type {
+  IMedicineCatalogOption,
+  IMedicineListMeta,
+  IMedicineListResult,
+} from "@/types/medicine.interface";
 
-type Medicine = {
-  id: string;
-  name: string;
+type Medicine = IMedicineListResult["data"][number];
+type MedicineFilters = {
+  category: string;
   genericName: string;
   brand: string;
-  category: string;
-  description: string;
-  dosageForm: string;
-  strength: string;
   manufacturer: string;
-  price: number | string;
-  stock: number;
-  imageUrl?: string | null;
-  requiresPrescription: boolean;
+  dosageForm: string;
 };
 
 type CartLine = { medicine: Medicine; quantity: number };
@@ -39,14 +41,35 @@ const formatPrice = (price: number | string) =>
 
 export default function MedicineStore({
   medicines,
+  meta,
+  catalogOptions,
   role,
 }: {
   medicines: Medicine[];
+  meta: IMedicineListMeta;
+  catalogOptions: IMedicineCatalogOption[];
   role?: string;
 }) {
   const router = useRouter();
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
+  const [name, setName] = useState("");
+  const [filters, setFilters] = useState<MedicineFilters>({
+    category: "",
+    genericName: "",
+    brand: "",
+    manufacturer: "",
+    dosageForm: "",
+  });
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [prescription, setPrescription] = useState("");
+  const [inStock, setInStock] = useState("");
+  const [sortBy, setSortBy] = useState("name");
+  const [sortOrder, setSortOrder] = useState("asc");
+  const [page, setPage] = useState(meta.page);
+  const [currentMedicines, setCurrentMedicines] = useState(medicines);
+  const [currentMeta, setCurrentMeta] = useState(meta);
+  const [loading, setLoading] = useState(false);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -59,28 +82,60 @@ export default function MedicineStore({
     (sum, line) => sum + Number(line.medicine.price) * line.quantity,
     0,
   );
-  const categories = useMemo(
-    () => [...new Set(medicines.map((medicine) => medicine.category))].sort(),
-    [medicines],
-  );
-  const filtered = medicines.filter((medicine) => {
-    const matchesCategory =
-      category === "all" || medicine.category === category;
-    const term = search.trim().toLowerCase();
-    const matchesSearch =
-      !term ||
-      [
-        medicine.name,
-        medicine.genericName,
-        medicine.brand,
-        medicine.manufacturer,
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(term);
-    return matchesCategory && matchesSearch;
-  });
   const canOrder = role === "PATIENT";
+
+  useEffect(() => {
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(meta.limit),
+        sortBy,
+        sortOrder,
+      });
+      if (search.trim()) params.set("search", search.trim());
+      if (name.trim()) params.set("name", name.trim());
+      Object.entries(filters).forEach(([key, value]) => {
+        if (value) params.set(key, value);
+      });
+      if (minPrice) params.set("minPrice", minPrice);
+      if (maxPrice) params.set("maxPrice", maxPrice);
+      if (prescription) params.set("prescription", prescription);
+      if (inStock) params.set("inStock", inStock);
+
+      setLoading(true);
+      const result = await getMedicines(params.toString());
+      if (cancelled) return;
+      if (result.success && result.data) {
+        setCurrentMedicines(result.data.data);
+        setCurrentMeta(result.data.meta);
+      } else {
+        setError(result.message || "Unable to apply medicine filters.");
+      }
+      setLoading(false);
+    }, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [
+    filters,
+    inStock,
+    maxPrice,
+    meta.limit,
+    minPrice,
+    name,
+    page,
+    prescription,
+    search,
+    sortBy,
+    sortOrder,
+  ]);
+
+  const updateFilter = (key: keyof MedicineFilters, value: string) => {
+    setPage(1);
+    setFilters((current) => ({ ...current, [key]: value }));
+  };
 
   const addToCart = (medicine: Medicine) => {
     setCart((current) => {
@@ -167,37 +222,127 @@ export default function MedicineStore({
 
       <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
         <section className="space-y-5">
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="relative sm:col-span-2 xl:col-span-2">
               <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setPage(1);
+                  setSearch(event.target.value);
+                }}
                 placeholder="Search medicines, brands, or ingredients"
                 className="h-11 pl-10"
               />
             </div>
-            <Select
-              value={category}
-              onValueChange={(value) => setCategory(value || "all")}
+            <Input
+              value={name}
+              onChange={(event) => {
+                setPage(1);
+                setName(event.target.value);
+              }}
+              placeholder="Medicine name"
+              className="h-11"
+            />
+            {(
+              [
+                ["category", "CATEGORY", "Category"],
+                ["genericName", "GENERIC_NAME", "Generic name"],
+                ["brand", "BRAND", "Brand"],
+                ["manufacturer", "MANUFACTURER", "Manufacturer"],
+                ["dosageForm", "DOSAGE_FORM", "Dosage form"],
+              ] as const
+            ).map(([field, type, label]) => (
+              <MedicineCatalogSelect
+                key={field}
+                id={`medicine-filter-${field}`}
+                type={type}
+                options={catalogOptions}
+                value={filters[field]}
+                placeholder={`All ${label.toLowerCase()}`}
+                onChange={(value) => updateFilter(field, value)}
+              />
+            ))}
+            <Input
+              type="number"
+              min="0"
+              value={minPrice}
+              onChange={(event) => {
+                setPage(1);
+                setMinPrice(event.target.value);
+              }}
+              placeholder="Minimum price"
+              className="h-11"
+            />
+            <Input
+              type="number"
+              min="0"
+              value={maxPrice}
+              onChange={(event) => {
+                setPage(1);
+                setMaxPrice(event.target.value);
+              }}
+              placeholder="Maximum price"
+              className="h-11"
+            />
+            <select
+              value={prescription}
+              onChange={(event) => {
+                setPage(1);
+                setPrescription(event.target.value);
+              }}
+              className="h-11 rounded-xl border border-input bg-background px-3 text-sm"
+              aria-label="Prescription requirement"
             >
-              <SelectTrigger className="h-11 w-full sm:w-56">
-                <SelectValue placeholder="All categories" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All categories</SelectItem>
-                {categories.map((item) => (
-                  <SelectItem key={item} value={item}>
-                    {item}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              <option value="">All prescription types</option>
+              <option value="true">Prescription required</option>
+              <option value="false">No prescription required</option>
+            </select>
+            <select
+              value={inStock}
+              onChange={(event) => {
+                setPage(1);
+                setInStock(event.target.value);
+              }}
+              className="h-11 rounded-xl border border-input bg-background px-3 text-sm"
+              aria-label="Stock availability"
+            >
+              <option value="">All stock states</option>
+              <option value="true">In stock</option>
+              <option value="false">Out of stock</option>
+            </select>
+            <select
+              value={`${sortBy}:${sortOrder}`}
+              onChange={(event) => {
+                const [field, order] = event.target.value.split(":");
+                setSortBy(field);
+                setSortOrder(order);
+                setPage(1);
+              }}
+              className="h-11 rounded-xl border border-input bg-background px-3 text-sm"
+              aria-label="Sort medicines"
+            >
+              <option value="name:asc">Name: A to Z</option>
+              <option value="name:desc">Name: Z to A</option>
+              <option value="price:asc">Price: low to high</option>
+              <option value="price:desc">Price: high to low</option>
+              <option value="createdAt:desc">Newest first</option>
+            </select>
           </div>
 
-          {filtered.length ? (
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          {loading && (
+            <p role="status" className="text-sm text-muted-foreground">
+              Updating results…
+            </p>
+          )}
+          {currentMedicines.length ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((medicine) => (
+              {currentMedicines.map((medicine) => (
                 <Card
                   key={medicine.id}
                   className="overflow-hidden transition-shadow hover:shadow-md"
@@ -257,9 +402,35 @@ export default function MedicineStore({
             </div>
           ) : (
             <div className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
-              {medicines.length
-                ? "No medicines match your search."
-                : "The shop is preparing its catalog. Please check back soon."}
+              {loading
+                ? "Loading medicines…"
+                : currentMeta.total
+                  ? "No medicines match your filters."
+                  : "The shop is preparing its catalog. Please check back soon."}
+            </div>
+          )}
+          {currentMeta.totalPages > 1 && (
+            <div className="flex items-center justify-between border-t pt-4">
+              <p className="text-sm text-muted-foreground">
+                Page {currentMeta.page} of {currentMeta.totalPages} ·{" "}
+                {currentMeta.total} medicines
+              </p>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  disabled={page <= 1 || loading}
+                  onClick={() => setPage((current) => Math.max(1, current - 1))}
+                >
+                  Previous
+                </Button>
+                <Button
+                  variant="outline"
+                  disabled={page >= currentMeta.totalPages || loading}
+                  onClick={() => setPage((current) => current + 1)}
+                >
+                  Next
+                </Button>
+              </div>
             </div>
           )}
           {!canOrder && (
