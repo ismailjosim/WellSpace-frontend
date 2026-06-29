@@ -1,6 +1,11 @@
 "use server";
 
 import { serverFetch } from "@/lib/server-fetch";
+import type {
+  IMedicineCatalogOption,
+  IMedicineListResult,
+  MedicineCatalogType,
+} from "@/types/medicine.interface";
 
 type ApiResult<T = unknown> = {
   success: boolean;
@@ -21,7 +26,7 @@ const readResult = async <T>(response: Response): Promise<ApiResult<T>> => {
 
 export async function getMedicines(query = "") {
   try {
-    return await readResult(
+    return await readResult<IMedicineListResult>(
       await serverFetch.get(`/medicine${query ? `?${query}` : ""}`, {
         cache: "no-store",
       }),
@@ -29,6 +34,33 @@ export async function getMedicines(query = "") {
   } catch (error) {
     console.error("Unable to load medicine catalog:", error);
     return { success: false, message: "Unable to load the medicine catalog." };
+  }
+}
+
+export async function getMedicineCatalogOptions() {
+  try {
+    return await readResult<IMedicineCatalogOption[]>(
+      await serverFetch.get("/medicine/catalog-options", { cache: "no-store" }),
+    );
+  } catch (error) {
+    console.error("Unable to load medicine catalog options:", error);
+    return { success: false, message: "Unable to load medicine options." };
+  }
+}
+
+export async function createMedicineCatalogOption(payload: {
+  type: MedicineCatalogType;
+  value: string;
+}) {
+  try {
+    return await readResult<IMedicineCatalogOption>(
+      await serverFetch.post("/medicine/catalog-options", {
+        body: JSON.stringify(payload),
+      }),
+    );
+  } catch (error) {
+    console.error("Unable to save medicine catalog option:", error);
+    return { success: false, message: "Unable to save this medicine option." };
   }
 }
 
