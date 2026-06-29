@@ -7,12 +7,18 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import MedicineCatalogSelect from "./MedicineCatalogSelect";
 import {
   deactivateMedicine,
   createMedicine,
+  createMedicineCatalogOption,
   updateMedicine,
   updateMedicineStock,
 } from "@/services/medicine/medicine.service";
+import type {
+  IMedicineCatalogOption,
+  MedicineCatalogType,
+} from "@/types/medicine.interface";
 
 type Medicine = {
   id: string;
@@ -33,27 +39,65 @@ type Medicine = {
 
 const fields = [
   ["name", "Medicine name", "text"],
-  ["genericName", "Generic name", "text"],
-  ["brand", "Brand", "text"],
-  ["category", "Category", "text"],
-  ["dosageForm", "Dosage form (tablet, syrup…)", "text"],
   ["strength", "Strength", "text"],
-  ["manufacturer", "Manufacturer", "text"],
   ["price", "Price (BDT)", "number"],
   ["stock", "Initial stock", "number"],
 ] as const;
 
+const catalogFields: Array<{
+  name: "category" | "genericName" | "brand" | "manufacturer" | "dosageForm";
+  label: string;
+  type: MedicineCatalogType;
+}> = [
+  { name: "category", label: "Category", type: "CATEGORY" },
+  { name: "genericName", label: "Generic name", type: "GENERIC_NAME" },
+  { name: "brand", label: "Brand", type: "BRAND" },
+  { name: "manufacturer", label: "Manufacturer", type: "MANUFACTURER" },
+  { name: "dosageForm", label: "Dosage form", type: "DOSAGE_FORM" },
+];
+
 export default function ShopInventory({
   medicines,
   manager,
+  catalogOptions,
 }: {
   medicines: Medicine[];
   manager: boolean;
+  catalogOptions: IMedicineCatalogOption[];
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
+  const [options, setOptions] = useState(catalogOptions);
+  const [createCatalogValues, setCreateCatalogValues] = useState<
+    Partial<Record<(typeof catalogFields)[number]["name"], string>>
+  >({});
+  const [editCatalogValues, setEditCatalogValues] = useState<
+    Partial<Record<(typeof catalogFields)[number]["name"], string>>
+  >({});
+
+  const createCatalogOption = async (
+    type: MedicineCatalogType,
+    value: string,
+  ) => {
+    const result = await createMedicineCatalogOption({ type, value });
+    if (!result.success || !result.data) {
+      setMessage(result.message || "Unable to save this medicine option.");
+      return null;
+    }
+
+    const savedOption = result.data;
+    setOptions((current) =>
+      current.some((option) => option.id === savedOption.id)
+        ? current
+        : [...current, savedOption].sort((a, b) =>
+            a.value.localeCompare(b.value),
+          ),
+    );
+    setMessage(`${savedOption.value} added to the shared options.`);
+    return savedOption;
+  };
 
   const addProduct = async (formData: FormData) => {
     setBusy("create");
@@ -83,6 +127,7 @@ export default function ShopInventory({
           "medicine-create-form",
         ) as HTMLFormElement | null
       )?.reset();
+      setCreateCatalogValues({});
       router.refresh();
     }
   };
@@ -122,6 +167,7 @@ export default function ShopInventory({
     );
     if (result.success) {
       setEditing(null);
+      setEditCatalogValues({});
       router.refresh();
     }
   };
@@ -172,6 +218,23 @@ export default function ShopInventory({
                   placeholder={label}
                   min={type === "number" ? "0" : undefined}
                   step={name === "price" ? "0.01" : undefined}
+                />
+              ))}
+              {catalogFields.map(({ name, label, type }) => (
+                <MedicineCatalogSelect
+                  key={name}
+                  id={name}
+                  type={type}
+                  options={options}
+                  value={createCatalogValues[name] || ""}
+                  placeholder={`Select or add ${label.toLowerCase()}`}
+                  onChange={(value) =>
+                    setCreateCatalogValues((current) => ({
+                      ...current,
+                      [name]: value,
+                    }))
+                  }
+                  onCreate={createCatalogOption}
                 />
               ))}
               <Input
@@ -294,9 +357,12 @@ export default function ShopInventory({
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() =>
-                        setEditing(editing === medicine.id ? null : medicine.id)
-                      }
+                      onClick={() => {
+                        setEditCatalogValues({});
+                        setEditing(
+                          editing === medicine.id ? null : medicine.id,
+                        );
+                      }}
                     >
                       <Pencil className="mr-2 size-4" /> Edit
                     </Button>
@@ -326,6 +392,23 @@ export default function ShopInventory({
                         placeholder={label}
                         min={type === "number" ? "0" : undefined}
                         step={name === "price" ? "0.01" : undefined}
+                      />
+                    ))}
+                    {catalogFields.map(({ name, label, type }) => (
+                      <MedicineCatalogSelect
+                        key={name}
+                        id={name}
+                        type={type}
+                        options={options}
+                        value={editCatalogValues[name] ?? medicine[name]}
+                        placeholder={`Select or add ${label.toLowerCase()}`}
+                        onChange={(value) =>
+                          setEditCatalogValues((current) => ({
+                            ...current,
+                            [name]: value,
+                          }))
+                        }
+                        onCreate={createCatalogOption}
                       />
                     ))}
                     <Input
