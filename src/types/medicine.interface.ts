@@ -1,9 +1,5 @@
 export type MedicineCatalogType =
-  | "CATEGORY"
-  | "GENERIC_NAME"
-  | "BRAND"
-  | "MANUFACTURER"
-  | "DOSAGE_FORM";
+  "CATEGORY" | "GENERIC_NAME" | "BRAND" | "MANUFACTURER" | "DOSAGE_FORM";
 
 export interface IMedicineCatalogOption {
   id: string;

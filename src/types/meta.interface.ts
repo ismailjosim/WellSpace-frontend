@@ -39,6 +39,4 @@ export interface IPatientDashboardMeta {
 }
 
 export type IDashboardMeta =
-  | IAdminDashboardMeta
-  | IDoctorDashboardMeta
-  | IPatientDashboardMeta;
+  IAdminDashboardMeta | IDoctorDashboardMeta | IPatientDashboardMeta;

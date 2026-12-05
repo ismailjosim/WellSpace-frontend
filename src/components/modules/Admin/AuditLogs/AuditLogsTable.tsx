@@ -55,7 +55,10 @@ export default function AuditLogsTable({ logs, meta }: AuditLogsTableProps) {
   const handleExportCsv = async () => {
     try {
       setIsExporting(true);
-      const BACKEND_API_URL = process.env.BACKEND_API_URL;
+      const BACKEND_API_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL;
+      if (!BACKEND_API_URL) {
+        throw new Error("NEXT_PUBLIC_BACKEND_API_URL is not configured");
+      }
       const res = await fetch(
         `${BACKEND_API_URL}/admin/audit-logs/export-csv`,
         {
@@ -185,7 +188,7 @@ export default function AuditLogsTable({ logs, meta }: AuditLogsTableProps) {
                   <TableCell>
                     <div className="flex flex-col text-xs">
                       <span className="font-semibold">{log.resourceType}</span>
-                      <span className="font-mono text-[10px] text-muted-foreground truncate max-w-[140px]">
+                      <span className="font-mono text-[10px] text-muted-foreground truncate max-w-35">
                         {log.resourceId}
                       </span>
                     </div>

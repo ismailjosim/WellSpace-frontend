@@ -62,11 +62,7 @@ interface LiveConsultationRoomProps {
 }
 
 type ConnectionStatus =
-  | "waiting"
-  | "connecting"
-  | "connected"
-  | "reconnecting"
-  | "disconnected";
+  "waiting" | "connecting" | "connected" | "reconnecting" | "disconnected";
 
 const RTC_CONFIG: RTCConfiguration = {
   iceServers: [
