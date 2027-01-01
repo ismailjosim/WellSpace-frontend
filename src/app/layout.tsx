@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import LogoutSuccessToast from "../components/shared/LogoutSuccessToast";
@@ -7,12 +7,13 @@ import LoginSuccessToast from "../components/shared/LoginSuccessToast";
 import { Suspense } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const geistSans = Geist({
+const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
+const jetbrainsMono = JetBrains_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
@@ -59,7 +60,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-x-hidden min-h-screen`}
+        className={`${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased overflow-x-hidden min-h-screen`}
       >
         <ThemeProvider
           attribute="class"

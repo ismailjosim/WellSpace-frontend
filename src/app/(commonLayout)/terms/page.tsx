@@ -100,7 +100,7 @@ export default function TermsOfServicePage() {
         <>
           <p>
             Consultation fees must be settled prior to appointment slot
-            confirmation via Stripe checkout (test mode in this demo build).
+            confirmation via Stripe checkout.
           </p>
           <p className="mt-2">
             Patients may cancel an appointment up to 24 hours prior to the

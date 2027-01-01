@@ -47,7 +47,7 @@ export default function FAQPage() {
       items: [
         {
           q: "What payment methods are supported?",
-          a: "Appointments support Stripe checkout (test mode in this demo build), and medicine store orders support Stripe checkout or Cash on Delivery.",
+          a: "Appointments support Stripe checkout, and medicine store orders support Stripe checkout or Cash on Delivery.",
         },
         {
           q: "How can I download an invoice for health insurance reimbursement?",
@@ -86,8 +86,8 @@ export default function FAQPage() {
           a: "As soon as the doctor issues your prescription, it appears under 'My Prescriptions' in your patient dashboard. You can view and print a formatted copy.",
         },
         {
-          q: "Are WellSpace demo prescriptions valid at real pharmacies?",
-          a: "No. WellSpace is currently a portfolio demo using sample data; generated prescriptions are for demonstration and learning workflows only.",
+          q: "What information is included on a digital prescription?",
+          a: "Digital prescriptions include the prescribing doctor's details, medication list, dosage instructions, and follow-up guidance inside your dashboard.",
         },
       ],
     },

@@ -38,17 +38,17 @@ const PublicFooter = () => {
           <div className="space-y-4 md:col-span-2">
             <BrandLogo href="/" textSize="xl" />
             <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
-              Full-stack telehealth portfolio project featuring appointment
-              scheduling, browser-based WebRTC video calls, prescriptions, and
-              role-based dashboards.
+              Full-stack telehealth platform featuring appointment scheduling,
+              browser-based WebRTC video calls, prescriptions, and role-based
+              dashboards.
             </p>
 
-            {/* Demo Project Notice */}
+            {/* Platform Status */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-medium text-foreground">
               <span className="relative flex h-2 w-2">
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              <span>Demo Project · Sample Data</span>
+              <span>Telehealth Platform · Live Directory</span>
             </div>
           </div>
 
@@ -122,13 +122,11 @@ const PublicFooter = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-border/40 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-3">
-          <p>
-            © 2027 WellSpace Demo Project. Not for real medical emergencies.
-          </p>
+          <p>© 2027 WellSpace. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1 text-primary">
               <Activity className="h-3.5 w-3.5" />
-              <span>Demo Portfolio Build</span>
+              <span>WebRTC Video Consults</span>
             </span>
           </div>
         </div>

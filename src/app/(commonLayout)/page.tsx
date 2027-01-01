@@ -26,18 +26,20 @@ const fetchHomeData = async (endpoint: string) => {
 };
 
 export default async function HomePage() {
-  // Fetch real specialties and top doctors from backend
-  const [specialtiesRes, doctorsRes] = await Promise.all([
+  // Fetch real specialties, top doctors, and reviews from backend
+  const [specialtiesRes, doctorsRes, reviewsRes] = await Promise.all([
     fetchHomeData("/specialties").catch(() => ({ data: [] })),
-    fetchHomeData("/doctor?limit=8&sortBy=averageRating&orderBy=desc").catch(
+    fetchHomeData("/doctor?limit=6&sortBy=averageRating&orderBy=desc").catch(
       () => ({ data: [] }),
     ),
+    fetchHomeData("/review?limit=6").catch(() => ({ data: [] })),
   ]);
 
   const specialties = Array.isArray(specialtiesRes?.data)
     ? specialtiesRes.data
     : [];
   const doctors = Array.isArray(doctorsRes?.data) ? doctorsRes.data : [];
+  const reviews = Array.isArray(reviewsRes?.data) ? reviewsRes.data : [];
   const totalSpecialties =
     typeof specialtiesRes?.meta?.total === "number"
       ? specialtiesRes.meta.total
@@ -59,7 +61,7 @@ export default async function HomePage() {
       />
       <WhyChooseSection />
       <EmergencyUrgentCareBanner />
-      <ReviewsSection />
+      <ReviewsSection reviews={reviews} />
     </div>
   );
 }

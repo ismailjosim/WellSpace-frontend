@@ -17,7 +17,9 @@ export default function TopDoctorsSection({
   doctors = [],
   totalDoctors,
 }: TopDoctorsSectionProps) {
-  const displayDoctors = doctors.slice(0, 4).map((doc, idx) => {
+  const displayDoctors = doctors
+    .slice(0, doctors.length >= 6 ? 6 : 3)
+    .map((doc, idx) => {
     const name = doc.name.startsWith("Dr.") ? doc.name : `Dr. ${doc.name}`;
     const initials =
       doc.name
@@ -74,21 +76,18 @@ export default function TopDoctorsSection({
       : "View All Doctors";
 
   return (
-    <section className="py-24 bg-background">
+    <section className="py-24 bg-card/80 dark:bg-background/80">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 min-w-0">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="space-y-4 max-w-xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <div className="space-y-3 max-w-xl">
             <Badge
               variant="outline"
-              className="rounded-full px-4 py-1 text-primary border-primary/30 bg-primary/5 font-semibold uppercase tracking-wider text-[11px]"
+              className="rounded-full px-3.5 py-1 text-primary border-primary/30 bg-primary/5 font-medium text-xs"
             >
               Featured Clinicians
             </Badge>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-              Meet Our{" "}
-              <span className="bg-linear-to-r from-primary to-cyan-500 bg-clip-text text-transparent">
-                Top Doctors
-              </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+              Meet Our Top Doctors
             </h2>
             <p className="text-muted-foreground text-base leading-relaxed">
               Browse sample practitioner profiles loaded directly from the
@@ -126,7 +125,7 @@ export default function TopDoctorsSection({
             </CardContent>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {displayDoctors.map((doctor) => (
             <Card
               key={doctor.id}

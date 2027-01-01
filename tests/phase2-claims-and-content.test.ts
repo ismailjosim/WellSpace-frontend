@@ -94,11 +94,11 @@ describe("Phase 2: Honest claims, real stats & demo previews (TDD)", () => {
     assert.equal(aboutSrc.includes("35+"), false);
   });
 
-  it("PublicFooter has no empty '#' social links and shows a Demo Project label", () => {
+  it("PublicFooter has no empty '#' social links and no Demo/Sample labels", () => {
     const footerSrc = readSrc("src/components/shared/PublicFooter.tsx");
     assert.equal(/href:\s*["']#["']/.test(footerSrc), false);
-    assert.match(footerSrc, /Demo Project/i);
-    assert.match(footerSrc, /Sample Data/i);
+    assert.equal(/Demo Project/i.test(footerSrc), false);
+    assert.equal(/Sample Data/i.test(footerSrc), false);
   });
 
   it("HeroSection CTAs link to distinct destinations", () => {
@@ -114,11 +114,12 @@ describe("Phase 2: Honest claims, real stats & demo previews (TDD)", () => {
     );
   });
 
-  it("HomePage passes real API counts to StatsCounterSection and TopDoctorsSection", () => {
+  it("HomePage passes real API counts and reviews to homepage sections", () => {
     const homeSrc = readSrc("src/app/(commonLayout)/page.tsx");
     assert.match(homeSrc, /StatsCounterSection\s+[^>]*doctorCount=/);
     assert.match(homeSrc, /StatsCounterSection\s+[^>]*specialtyCount=/);
     assert.match(homeSrc, /TopDoctorsSection\s+[^>]*totalDoctors=/);
+    assert.match(homeSrc, /ReviewsSection\s+[^>]*reviews=/);
   });
 
   it("Contact, Disclaimer, Refund, and Emergency banner drop unverified 24/7 staffing claims", () => {
@@ -136,18 +137,18 @@ describe("Phase 2: Honest claims, real stats & demo previews (TDD)", () => {
     assert.equal(emergencySrc.includes("24/7"), false);
   });
 
-  it("Mock / planned pages are clearly labeled as demo previews without fake counts or dead buttons", () => {
+  it("Planned pages have no fake counts, dead buttons, or Demo labels", () => {
     const diagnosticsSrc = readSrc("src/app/(commonLayout)/diagnostics/page.tsx");
     const ngosSrc = readSrc("src/app/(commonLayout)/ngos/page.tsx");
     const healthPlansSrc = readSrc("src/app/(commonLayout)/health-plans/page.tsx");
 
-    assert.match(diagnosticsSrc, /Demo Preview/i);
     assert.equal(/\b\d+\+\s+tests\b/i.test(diagnosticsSrc), false);
+    assert.equal(/\bDemo\b/i.test(diagnosticsSrc), false);
 
-    assert.match(ngosSrc, /Demo Preview/i);
     assert.equal(/\b\d+\+\s+(NGOs|organizations|institutions)\b/i.test(ngosSrc), false);
+    assert.equal(/\bDemo\b/i.test(ngosSrc), false);
     assert.match(ngosSrc, /href="\/contact"/);
 
-    assert.match(healthPlansSrc, /Demo Preview/i);
+    assert.equal(/\bDemo\b/i.test(healthPlansSrc), false);
   });
 });

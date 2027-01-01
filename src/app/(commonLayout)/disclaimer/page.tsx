@@ -202,9 +202,9 @@ export default function MedicalDisclaimerPage() {
                 Have questions about telehealth appropriateness?
               </p>
               <p className="text-xs text-muted-foreground">
-                This demo application is not monitored for emergency triage.
-                Use the contact form for general inquiries or call 999 / 911 in
-                an emergency.
+                This platform is not monitored for emergency triage. Use the
+                contact form for general inquiries or call 999 / 911 in an
+                emergency.
               </p>
             </div>
           </div>

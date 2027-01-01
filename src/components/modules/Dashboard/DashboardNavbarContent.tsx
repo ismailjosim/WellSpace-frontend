@@ -48,8 +48,14 @@ const DashboardNavbarContent = ({
           {/* Mobile Menu Toggle */}
           <Sheet open={isMobile && isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className="rounded-xl">
-                <Menu className="h-5 w-5" />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-xl"
+                aria-label="Toggle mobile menu"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+                <span className="sr-only">Toggle mobile menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent

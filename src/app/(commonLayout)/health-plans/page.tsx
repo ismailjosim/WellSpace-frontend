@@ -64,14 +64,14 @@ export default function HealthPlansPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="mb-12 text-center">
         <Badge className="mb-4" variant="outline">
-          Demo Preview — Subscription billing not yet enabled
+          Upcoming Feature — Subscription billing coming soon
         </Badge>
         <h1 className="text-4xl font-bold text-primary mb-4">
           Health Plans & Packages
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Sample BDT pricing tiers illustrating future subscription packages.
-          Active payments currently work per consultation or medicine order.
+          Explore planned BDT health packages. Active payments currently work
+          per consultation or medicine order.
         </p>
       </div>
 

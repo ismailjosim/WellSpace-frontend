@@ -73,8 +73,7 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong>Payment Metadata:</strong> Transaction IDs, card brand,
               and last 4 digits (full card credentials are tokenized directly by
-              Stripe checkout (test mode in this demo build); WellSpace never
-              stores raw card numbers).
+              Stripe checkout; WellSpace never stores raw card numbers).
             </li>
           </ul>
         </>
@@ -187,7 +186,7 @@ export default function PrivacyPolicyPage() {
           <div className="pt-2 flex items-center justify-center gap-3 text-xs text-muted-foreground">
             <span>Last updated: November 1, 2026</span>
             <span>•</span>
-            <span>Build: Demo / Portfolio Project</span>
+            <span>Telehealth Privacy Notice</span>
             <span>•</span>
             <span className="text-primary font-medium">
               Zero Data Monetization

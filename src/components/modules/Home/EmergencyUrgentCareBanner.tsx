@@ -28,10 +28,10 @@ export default function EmergencyUrgentCareBanner() {
               Need Immediate Medical Help?
             </h3>
             <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
-              This demo telehealth platform is not monitored for medical
-              emergencies. If you are experiencing chest pain, severe shortness
-              of breath, or trauma, please call your local emergency services
-              (999 / 911) immediately.
+              This telehealth platform is not intended for medical emergencies.
+              If you are experiencing chest pain, severe shortness of breath, or
+              trauma, please call your local emergency services (999 / 911)
+              immediately.
             </p>
           </div>
         </div>

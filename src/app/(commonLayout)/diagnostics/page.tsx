@@ -82,14 +82,14 @@ export default function DiagnosticsPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="mb-12 text-center">
         <Badge className="mb-4" variant="outline">
-          Demo Preview · Planned Feature
+          Coming Soon
         </Badge>
         <h1 className="text-4xl font-bold text-primary mb-4">
           Diagnostic Services
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Preview of the planned diagnostic booking workflow. Online lab booking
-          is not yet enabled in this demo build.
+          Diagnostic test booking and digital lab report integration are
+          scheduled for an upcoming release.
         </p>
       </div>
 

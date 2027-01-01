@@ -74,7 +74,10 @@ export default function ShopOverview({
             <Button asChild variant="outline">
               <Link href="/shop/dashboard/medicines">Manage medicines</Link>
             </Button>
-            <Button asChild className="bg-emerald-800 hover:bg-emerald-900">
+            <Button
+              asChild
+              className="bg-emerald-800 hover:bg-emerald-900 text-white"
+            >
               <Link href="/shop/dashboard/orders">Review orders</Link>
             </Button>
           </div>

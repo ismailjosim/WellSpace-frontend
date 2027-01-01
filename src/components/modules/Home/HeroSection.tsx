@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import {
   Search,
   Calendar,
@@ -10,6 +12,8 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
+
+gsap.registerPlugin(useGSAP);
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -26,6 +30,7 @@ import slide03 from "@/assets/images/slide-03.jpeg";
 import slide04 from "@/assets/images/slide-04.jpeg";
 
 export default function HeroSection() {
+  const heroScopeRef = useRef<HTMLElement>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [symptoms, setSymptoms] = useState("");
   const [isLoadingSuggestion, setIsLoadingSuggestion] = useState(false);
@@ -35,6 +40,27 @@ export default function HeroSection() {
   const [aiError, setAiError] = useState("");
 
   const backgroundImages = [slide01, slide02, slide03, slide04];
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".hero-stagger", {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        });
+      });
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(".hero-stagger", { opacity: 1, y: 0 });
+      });
+      return () => mm.revert();
+    },
+    { scope: heroScopeRef },
+  );
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -73,7 +99,10 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative w-full min-h-[92vh] flex justify-center items-center py-16 overflow-hidden bg-background">
+    <section
+      ref={heroScopeRef}
+      className="relative w-full min-h-[88vh] flex justify-center items-center py-14 sm:py-16 overflow-hidden bg-slate-950"
+    >
       {/* Background Images & Sophisticated 2026 Overlay */}
       <div className="absolute inset-0">
         {backgroundImages.map((image, index) => (
@@ -105,43 +134,32 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Vision & Calls to Action */}
           <div className="lg:col-span-7 space-y-6 text-white">
-            {/* 2026 Status Pill */}
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-xs max-w-full">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-400"></span>
-              </span>
-              <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-teal-200 uppercase">
-                AI Telehealth
-              </span>
-              <span className="text-white/40">|</span>
-              <span className="text-[11px] sm:text-xs text-white/90 font-medium truncate">
-                Instant Video Consults
+            {/* Calm Telehealth Status Pill */}
+            <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 max-w-full">
+              <span className="h-2 w-2 rounded-full bg-teal-300 shrink-0" />
+              <span className="text-xs font-medium text-teal-100">
+                Digital Telehealth · Browser Video Consults
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15]">
-              Next-Gen Healthcare,{" "}
-              <span className="bg-linear-to-r from-teal-300 via-cyan-200 to-sky-300 bg-clip-text text-transparent">
-                Connected by AI
-              </span>
+            <h1 className="hero-stagger text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
+              Calm, Connected Care From Anywhere
             </h1>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-slate-200/90 max-w-xl leading-relaxed">
+            <p className="hero-stagger text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
               Describe your symptoms to explore matching specialties, browse
               available clinicians, and schedule browser-based video visits in
-              one workspace. This is a demo telehealth project using sample
-              data.
+              one workspace.
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-2 w-full sm:w-auto">
+            <div className="hero-stagger flex flex-col sm:flex-row gap-3 pt-2 w-full sm:w-auto">
               <Link href="/consultation" className="w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto rounded-full px-6 py-5 sm:px-7 sm:py-6 text-sm sm:text-base font-semibold bg-linear-to-r from-primary to-cyan-500 hover:from-primary/90 hover:to-cyan-600 text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                  className="w-full sm:w-auto rounded-full px-7 py-5.5 text-sm sm:text-base font-semibold bg-teal-600 hover:bg-teal-500 text-white shadow-lg transition-colors cursor-pointer"
                 >
                   <Search className="w-4 h-4 sm:w-5 sm:h-5 mr-1.5" />
                   Find Your Specialist
@@ -152,7 +170,7 @@ export default function HeroSection() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto rounded-full px-6 py-5 sm:px-7 sm:py-6 text-sm sm:text-base font-semibold bg-white/10 hover:bg-white/20 border-white/30 text-white backdrop-blur-md transition-all duration-300 cursor-pointer"
+                  className="w-full sm:w-auto rounded-full px-7 py-5.5 text-sm sm:text-base font-semibold bg-white/10 hover:bg-white/20 border-white/30 text-white backdrop-blur-md transition-colors cursor-pointer"
                 >
                   <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-1.5" />
                   Explore Specialties
@@ -161,7 +179,7 @@ export default function HeroSection() {
             </div>
 
             {/* Platform Highlights */}
-            <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-2 sm:gap-6 max-w-lg">
+            <div className="hero-stagger pt-6 border-t border-white/15 grid grid-cols-3 gap-2 sm:gap-6 max-w-lg">
               <div>
                 <div className="text-xl sm:text-3xl font-extrabold text-white">
                   3 Roles
@@ -181,20 +199,20 @@ export default function HeroSection() {
               <div>
                 <div className="flex items-center gap-1">
                   <span className="text-xl sm:text-3xl font-extrabold text-white">
-                    Demo
+                    BDT
                   </span>
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-400" />
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-300/80 mt-0.5">
-                  Sample Data Build
+                  Transparent Pricing
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: 2026 AI Doctor Finder Glass Card */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <Card className="w-full max-w-md rounded-3xl border border-white/20 bg-slate-900/60 backdrop-blur-2xl shadow-2xl text-white overflow-hidden p-6 sm:p-7 space-y-5">
+          {/* Right Column: AI Doctor Finder Card */}
+          <div className="hero-stagger lg:col-span-5 flex justify-center lg:justify-end">
+            <Card className="w-full max-w-md rounded-3xl border border-white/20 bg-slate-900/80 backdrop-blur-xl shadow-2xl text-white overflow-hidden p-6 sm:p-7 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-500/20 text-teal-300 border border-teal-500/30">
@@ -216,15 +234,19 @@ export default function HeroSection() {
 
               <CardContent className="p-0 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold tracking-wide text-slate-200">
+                  <label
+                    htmlFor="hero-symptoms"
+                    className="text-xs font-semibold tracking-wide text-slate-200"
+                  >
                     What symptoms are you experiencing?
                   </label>
                   <Input
+                    id="hero-symptoms"
                     type="text"
                     placeholder="e.g. persistent migraine, fever, joint pain..."
                     value={symptoms}
                     onChange={(e) => setSymptoms(e.target.value)}
-                    className="h-12 bg-white/10 border-white/20 text-white placeholder:text-slate-400 rounded-xl focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40 backdrop-blur-md"
+                    className="h-12 bg-white/10 border-white/25 text-white placeholder:text-slate-300 rounded-xl focus:border-teal-300 focus:ring-2 focus:ring-teal-300/40"
                   />
                 </div>
 
@@ -301,7 +323,7 @@ export default function HeroSection() {
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-300/80 pt-1">
                   <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0" />
                   <span>
-                    Demo AI suggestions only — not a medical diagnosis.
+                    AI-assisted specialty suggestions — not a medical diagnosis.
                   </span>
                 </div>
               </CardContent>
@@ -311,18 +333,23 @@ export default function HeroSection() {
       </div>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2.5 z-20">
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
         {backgroundImages.map((_, index) => (
           <button
             key={index}
+            type="button"
             onClick={() => goToSlide(index)}
-            className={`transition-all duration-300 rounded-full ${
-              index === currentSlide
-                ? "w-8 h-2.5 bg-cyan-400 shadow-sm shadow-cyan-400/50"
-                : "w-2.5 h-2.5 bg-white/30 hover:bg-white/60"
-            }`}
+            className="flex h-7 min-w-7 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
             aria-label={`Go to slide ${index + 1}`}
-          />
+          >
+            <span
+              className={`block h-2 rounded-full transition-all duration-300 ${
+                index === currentSlide
+                  ? "w-7 bg-teal-300"
+                  : "w-2 bg-white/45 hover:bg-white/75"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

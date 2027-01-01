@@ -302,7 +302,7 @@ export default function RefundPolicyPage() {
           Need Help with a Billing Dispute or Refund?
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto">
-          Submit a message through our contact page for questions about demo
+          Submit a message through our contact page for questions about
           payments or booking status.
         </p>
         <div className="flex flex-wrap justify-center gap-4 pt-2">

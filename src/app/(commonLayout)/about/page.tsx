@@ -24,7 +24,7 @@ export default function AboutPage() {
     { label: "User Roles", value: "5" },
     { label: "Core Workflows", value: "Video + Rx" },
     { label: "Payment Modes", value: "Stripe / COD" },
-    { label: "Build Status", value: "Demo App" },
+    { label: "Build Status", value: "Live Web App" },
   ];
 
   const values = [
@@ -48,7 +48,7 @@ export default function AboutPage() {
     },
     {
       icon: HeartPulse,
-      title: "Integrated Demo Ecosystem",
+      title: "Integrated Care Ecosystem",
       description:
         "Combines WebRTC consultations, digital prescriptions, health records, and an online medicine catalog in one TypeScript stack.",
     },

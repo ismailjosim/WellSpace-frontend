@@ -52,20 +52,17 @@ const features = [
 
 export default function WhyChooseSection() {
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
+    <section className="py-24 bg-background/85 relative overflow-hidden">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 min-w-0">
-        <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
+        <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
           <Badge
             variant="outline"
-            className="rounded-full px-4 py-1 text-primary border-primary/30 bg-primary/5 font-semibold uppercase tracking-wider text-[11px]"
+            className="rounded-full px-3.5 py-1 text-primary border-primary/30 bg-primary/5 font-medium text-xs"
           >
-            Clinical Reliability
+            Platform Architecture
           </Badge>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Core Features of{" "}
-            <span className="bg-linear-to-r from-primary to-cyan-500 bg-clip-text text-transparent">
-              WellSpace
-            </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+            Core Features of WellSpace
           </h2>
           <p className="text-muted-foreground text-base leading-relaxed">
             Built as a full-stack telehealth demo combining scheduling, WebRTC

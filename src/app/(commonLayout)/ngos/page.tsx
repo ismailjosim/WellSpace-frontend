@@ -56,14 +56,14 @@ export default function NGOsPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="mb-12 text-center">
         <Badge className="mb-4" variant="outline">
-          Demo Preview · Planned Feature
+          Coming Soon
         </Badge>
         <h1 className="text-4xl font-bold text-primary mb-4">
           Healthcare NGOs & Organizations
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Concept preview for connecting patients with healthcare NGOs. No live
-          partner directory is connected yet.
+          Our healthcare NGO partner directory is currently in development.
+          Reach out if your organization would like to collaborate.
         </p>
       </div>
 

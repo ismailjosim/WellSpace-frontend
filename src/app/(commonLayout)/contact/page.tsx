@@ -22,7 +22,7 @@ export default function ContactPage() {
           className="rounded-full border-primary/30 bg-primary/5 px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary"
         >
           <MessageSquare className="mr-1 h-3 w-3" aria-hidden="true" />
-          Demo Support Desk
+          Support Desk
         </Badge>
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
           Contact{" "}
@@ -95,13 +95,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h2 className="text-sm font-bold text-foreground">
-                    Sample Contact Line
+                    Contact Line
                   </h2>
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     +880 1700-000000
                   </p>
                   <p className="mt-1 inline-block text-[10px] font-semibold uppercase tracking-wider text-emerald-500">
-                    Demo Placeholder Number
+                    Support Inquiry Line
                   </p>
                 </div>
               </CardContent>
@@ -156,7 +156,7 @@ export default function ContactPage() {
                     Platform Demo: Available online as hosted
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    Sample Desk Hours: Mon - Sat (8 AM - 10 PM)
+                    Support Desk: Mon - Sat (8 AM - 10 PM)
                   </p>
                 </div>
               </CardContent>
