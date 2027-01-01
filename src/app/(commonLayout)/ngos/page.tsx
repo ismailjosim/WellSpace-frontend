@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Award, Building2, Globe, HandHeart, Heart, Users } from "lucide-react";
+import Link from "next/link";
 
 export const dynamic = "force-static";
 
@@ -15,38 +16,38 @@ const ngoCategories = [
   {
     icon: Heart,
     title: "Health & Wellness",
-    description: "Medical camps and health education.",
-    count: "25+ NGOs",
+    description: "Medical camps and community health education.",
+    badge: "Planned Category",
   },
   {
     icon: HandHeart,
     title: "Patient Support",
-    description: "Financial aid and support for critical patients.",
-    count: "15+ NGOs",
+    description: "Guidance and aid programs for eligible patients.",
+    badge: "Planned Category",
   },
   {
     icon: Users,
     title: "Community Health",
-    description: "Grassroots healthcare in underserved areas.",
-    count: "30+ NGOs",
+    description: "Outreach initiatives in underserved areas.",
+    badge: "Planned Category",
   },
   {
     icon: Building2,
     title: "Medical Facilities",
-    description: "Free clinics and community hospitals.",
-    count: "20+ organizations",
+    description: "Directory concepts for community clinics.",
+    badge: "Planned Category",
   },
   {
     icon: Award,
     title: "Medical Research",
-    description: "Groups funding medical research and innovation.",
-    count: "10+ institutions",
+    description: "Highlighting public health research groups.",
+    badge: "Planned Category",
   },
   {
     icon: Globe,
     title: "International Aid",
-    description: "Global health organizations working locally.",
-    count: "12+ NGOs",
+    description: "Listing global health initiatives operating locally.",
+    badge: "Planned Category",
   },
 ];
 
@@ -55,14 +56,14 @@ export default function NGOsPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="mb-12 text-center">
         <Badge className="mb-4" variant="outline">
-          Coming Soon
+          Demo Preview · Planned Feature
         </Badge>
         <h1 className="text-4xl font-bold text-primary mb-4">
           Healthcare NGOs & Organizations
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Connect with healthcare NGOs providing free or subsidized medical
-          services.
+          Concept preview for connecting patients with healthcare NGOs. No live
+          partner directory is connected yet.
         </p>
       </div>
 
@@ -82,7 +83,7 @@ export default function NGOsPage() {
                 <CardDescription>{category.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <Badge variant="secondary">{category.count}</Badge>
+                <Badge variant="secondary">{category.badge}</Badge>
               </CardContent>
             </Card>
           );
@@ -127,8 +128,8 @@ export default function NGOsPage() {
             Healthcare NGOs will be able to register and reach more people
             through WellSpace.
           </p>
-          <Button size="lg" variant="outline">
-            Register Your NGO
+          <Button size="lg" variant="outline" asChild>
+            <Link href="/contact">Contact About Partnerships</Link>
           </Button>
         </CardContent>
       </Card>

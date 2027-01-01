@@ -47,7 +47,7 @@ export default function FAQPage() {
       items: [
         {
           q: "What payment methods are supported?",
-          a: "We support Visa, MasterCard, American Express, and regional mobile wallets securely processed through our PCI-DSS compliant Stripe payment gateway.",
+          a: "Appointments support Stripe checkout (test mode in this demo build), and medicine store orders support Stripe checkout or Cash on Delivery.",
         },
         {
           q: "How can I download an invoice for health insurance reimbursement?",
@@ -65,15 +65,15 @@ export default function FAQPage() {
       items: [
         {
           q: "How do I join the live video consultation?",
-          a: "When your appointment time arrives, a 'Join Consultation Room' button activates on your appointment details view. Click it to enter the encrypted video consultation room.",
+          a: "When your appointment time arrives, a 'Join Consultation Room' button activates on your appointment details view. Click it to enter the browser-based WebRTC consultation room.",
         },
         {
           q: "Do I need to download third-party software like Zoom?",
           a: "No! WellSpace video consultations run natively in your web browser (Chrome, Safari, Firefox, Edge) using secure WebRTC standards.",
         },
         {
-          q: "Can I share previous lab tests during the call?",
-          a: "Yes. Both you and the doctor can upload or review documents in real-time, or share screens during the consultation.",
+          q: "Can I share my screen or send messages during the call?",
+          a: "Yes. Both you and the doctor can share screens and exchange real-time chat messages inside the consultation room.",
         },
       ],
     },
@@ -83,11 +83,11 @@ export default function FAQPage() {
       items: [
         {
           q: "How do I access my prescription after the call?",
-          a: "As soon as the doctor issues your prescription, it appears under 'My Prescriptions' in your patient dashboard. You can view, print, or download a digitally signed PDF copy.",
+          a: "As soon as the doctor issues your prescription, it appears under 'My Prescriptions' in your patient dashboard. You can view and print a formatted copy.",
         },
         {
-          q: "Are WellSpace electronic prescriptions accepted by physical pharmacies?",
-          a: "Yes. Our prescriptions contain the doctor's official medical council registration number, digital verification seal, and formatted clinical instructions recognized by pharmacies.",
+          q: "Are WellSpace demo prescriptions valid at real pharmacies?",
+          a: "No. WellSpace is currently a portfolio demo using sample data; generated prescriptions are for demonstration and learning workflows only.",
         },
       ],
     },

@@ -38,14 +38,25 @@ export default async function HomePage() {
     ? specialtiesRes.data
     : [];
   const doctors = Array.isArray(doctorsRes?.data) ? doctorsRes.data : [];
+  const totalSpecialties =
+    typeof specialtiesRes?.meta?.total === "number"
+      ? specialtiesRes.meta.total
+      : specialties.length;
+  const totalDoctors =
+    typeof doctorsRes?.meta?.total === "number"
+      ? doctorsRes.meta.total
+      : doctors.length;
 
   return (
     <div className="space-y-0">
       <HeroSection />
       <SpecialistsSection specialties={specialties} />
       <HowItWorksSection />
-      <TopDoctorsSection doctors={doctors} />
-      <StatsCounterSection />
+      <TopDoctorsSection doctors={doctors} totalDoctors={totalDoctors} />
+      <StatsCounterSection
+        doctorCount={totalDoctors}
+        specialtyCount={totalSpecialties}
+      />
       <WhyChooseSection />
       <EmergencyUrgentCareBanner />
       <ReviewsSection />

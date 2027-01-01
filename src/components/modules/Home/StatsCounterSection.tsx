@@ -1,35 +1,42 @@
 "use client";
 
-import { Users, Video, Star, Clock } from "lucide-react";
+import { Users, Stethoscope, Video, FileCheck2 } from "lucide-react";
 
-const stats = [
-  {
-    icon: Users,
-    value: "500+",
-    label: "Verified Doctors",
-    sublabel: "Across 45+ medical specialties",
-  },
-  {
-    icon: Video,
-    value: "120k+",
-    label: "Consultations Done",
-    sublabel: "Over 99.9% video call uptime",
-  },
-  {
-    icon: Star,
-    value: "98.7%",
-    label: "Patient Satisfaction",
-    sublabel: "Rated 4.8/5 on average",
-  },
-  {
-    icon: Clock,
-    value: "< 15 Min",
-    label: "Fast Same-Day Care",
-    sublabel: "Immediate emergency triage",
-  },
-];
+interface StatsCounterSectionProps {
+  doctorCount?: number;
+  specialtyCount?: number;
+}
 
-export default function StatsCounterSection() {
+export default function StatsCounterSection({
+  doctorCount = 0,
+  specialtyCount = 0,
+}: StatsCounterSectionProps) {
+  const stats = [
+    {
+      icon: Users,
+      value: doctorCount > 0 ? String(doctorCount) : "—",
+      label: "Listed Clinicians",
+      sublabel: "Live count from the demo database",
+    },
+    {
+      icon: Stethoscope,
+      value: specialtyCount > 0 ? String(specialtyCount) : "—",
+      label: "Medical Specialties",
+      sublabel: "Filterable inside the directory",
+    },
+    {
+      icon: Video,
+      value: "WebRTC",
+      label: "Browser Video Calls",
+      sublabel: "No third-party call app required",
+    },
+    {
+      icon: FileCheck2,
+      value: "RBAC",
+      label: "Role-Based Dashboards",
+      sublabel: "Patient, doctor, admin & pharmacy",
+    },
+  ];
   return (
     <section className="py-16 bg-primary text-primary-foreground relative overflow-hidden">
       {/* Ambient background circles */}

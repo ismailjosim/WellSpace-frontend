@@ -1,14 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Twitter,
-  Linkedin,
-  Facebook,
-  ShieldCheck,
-  Lock,
-  Activity,
-} from "lucide-react";
+import { ShieldCheck, Lock, Activity } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 const PublicFooter = () => {
@@ -34,12 +27,6 @@ const PublicFooter = () => {
     { name: "Medical Disclaimer", href: "/disclaimer" },
   ];
 
-  const socialLinks = [
-    { name: "Twitter", href: "#", icon: Twitter },
-    { name: "LinkedIn", href: "#", icon: Linkedin },
-    { name: "Facebook", href: "#", icon: Facebook },
-  ];
-
   return (
     <footer className="relative border-t border-border/40 bg-card/60 backdrop-blur-md text-card-foreground">
       {/* Top ambient highlight line */}
@@ -51,32 +38,17 @@ const PublicFooter = () => {
           <div className="space-y-4 md:col-span-2">
             <BrandLogo href="/" textSize="xl" />
             <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
-              Next-generation clinical telehealth platform connecting patients
-              with certified medical specialists, powered by intelligent
-              diagnostic matching.
+              Full-stack telehealth portfolio project featuring appointment
+              scheduling, browser-based WebRTC video calls, prescriptions, and
+              role-based dashboards.
             </p>
 
-            {/* Live Telehealth Status Indicator */}
+            {/* Demo Project Notice */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-medium text-foreground">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              <span>Telehealth Grid: Operational (99.98% uptime)</span>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex space-x-2.5 pt-2">
-              {socialLinks.map((social) => (
-                <Link
-                  key={social.name}
-                  href={social.href}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/60 bg-background/50 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all duration-200"
-                  aria-label={social.name}
-                >
-                  <social.icon className="w-4 h-4" />
-                </Link>
-              ))}
+              <span>Demo Project · Sample Data</span>
             </div>
           </div>
 
@@ -138,11 +110,11 @@ const PublicFooter = () => {
             <div className="mt-4 pt-4 border-t border-border/40 space-y-2">
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                <span>HIPAA Compliant Care</span>
+                <span>Role-Based Access Control</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Lock className="h-3.5 w-3.5 text-primary" />
-                <span>256-bit AES Encryption</span>
+                <span>Stripe Test / COD Payments</span>
               </div>
             </div>
           </div>
@@ -151,12 +123,12 @@ const PublicFooter = () => {
         {/* Bottom Bar */}
         <div className="border-t border-border/40 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-3">
           <p>
-            © 2027 WellSpace Health Technologies. All rights reserved.
+            © 2027 WellSpace Demo Project. Not for real medical emergencies.
           </p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1 text-primary">
               <Activity className="h-3.5 w-3.5" />
-              <span>Certified Telehealth Network</span>
+              <span>Demo Portfolio Build</span>
             </span>
           </div>
         </div>

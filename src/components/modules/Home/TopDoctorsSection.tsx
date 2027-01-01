@@ -8,103 +8,70 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 
-const defaultTopDoctors = [
-  {
-    id: "default-1",
-    name: "Dr. Alistair Chen",
-    specialization: "Cardiology Specialist",
-    rating: 4.9,
-    reviews: 128,
-    experience: "14 yrs exp",
-    fee: "$75",
-    initials: "AC",
-    profilePhoto: null,
-    link: "/consultation",
-  },
-  {
-    id: "default-2",
-    name: "Dr. Evelyn Sharma",
-    specialization: "Dermatology & Laser",
-    rating: 4.8,
-    reviews: 154,
-    experience: "11 yrs exp",
-    fee: "$65",
-    initials: "ES",
-    profilePhoto: null,
-    link: "/consultation",
-  },
-  {
-    id: "default-3",
-    name: "Dr. Javier Morales",
-    specialization: "Internal Medicine",
-    rating: 5.0,
-    reviews: 210,
-    experience: "16 yrs exp",
-    fee: "$80",
-    initials: "JM",
-    profilePhoto: null,
-    link: "/consultation",
-  },
-  {
-    id: "default-4",
-    name: "Dr. Sophia Lee",
-    specialization: "Pediatrics & Neonatal",
-    rating: 4.9,
-    reviews: 95,
-    experience: "9 yrs exp",
-    fee: "$60",
-    initials: "SL",
-    profilePhoto: null,
-    link: "/consultation",
-  },
-];
-
 interface TopDoctorsSectionProps {
   doctors?: any[];
+  totalDoctors?: number;
 }
 
 export default function TopDoctorsSection({
   doctors = [],
+  totalDoctors,
 }: TopDoctorsSectionProps) {
-  const displayDoctors =
-    doctors && doctors.length > 0
-      ? doctors.slice(0, 4).map((doc, idx) => {
-          const name = doc.name.startsWith("Dr.")
-            ? doc.name
-            : `Dr. ${doc.name}`;
-          const initials =
-            doc.name
-              .replace(/^(Dr\.|Doctor)\s*/i, "")
-              .split(" ")
-              .filter(Boolean)
-              .map((n: string) => n[0])
-              .slice(0, 2)
-              .join("")
-              .toUpperCase() || "DR";
+  const displayDoctors = doctors.slice(0, 4).map((doc, idx) => {
+    const name = doc.name.startsWith("Dr.") ? doc.name : `Dr. ${doc.name}`;
+    const initials =
+      doc.name
+        .replace(/^(Dr\.|Doctor)\s*/i, "")
+        .split(" ")
+        .filter(Boolean)
+        .map((n: string) => n[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase() || "DR";
 
-          const specialty =
-            doc.doctorSpecialties?.[0]?.specialties?.title ||
-            doc.designation ||
-            doc.qualification ||
-            "Clinical Specialist";
+    const specialty =
+      doc.doctorSpecialties?.[0]?.specialties?.title ||
+      doc.designation ||
+      doc.qualification ||
+      "Clinical Specialist";
 
-          return {
-            id: doc.id || `doc-${idx}`,
-            name,
-            specialization: specialty,
-            rating: Number(doc.averageRating || 4.9).toFixed(1),
-            reviews: doc.reviewCount || doc._count?.reviews || 85 + idx * 15,
-            experience: `${doc.experience || 8} yrs exp`,
-            fee: `৳${doc.appointmentFee || 600}`,
-            initials,
-            profilePhoto:
-              doc.profilePhoto && doc.profilePhoto.startsWith("http")
-                ? doc.profilePhoto
-                : null,
-            link: doc.id ? `/consultation/doctor/${doc.id}` : "/consultation",
-          };
-        })
-      : defaultTopDoctors;
+    const reviewCount =
+      typeof doc.reviewCount === "number"
+        ? doc.reviewCount
+        : typeof doc._count?.reviews === "number"
+          ? doc._count.reviews
+          : null;
+
+    return {
+      id: doc.id || `doc-${idx}`,
+      name,
+      specialization: specialty,
+      rating:
+        typeof doc.averageRating === "number" && doc.averageRating > 0
+          ? Number(doc.averageRating).toFixed(1)
+          : null,
+      reviews: reviewCount,
+      experience:
+        typeof doc.experience === "number" && doc.experience > 0
+          ? `${doc.experience} yrs exp`
+          : "Experience unlisted",
+      fee:
+        typeof doc.appointmentFee === "number" && doc.appointmentFee > 0
+          ? `৳${doc.appointmentFee}`
+          : "Fee on profile",
+      initials,
+      profilePhoto:
+        doc.profilePhoto && doc.profilePhoto.startsWith("http")
+          ? doc.profilePhoto
+          : null,
+      link: doc.id ? `/consultation/doctor/${doc.id}` : "/consultation",
+    };
+  });
+
+  const ctaLabel =
+    typeof totalDoctors === "number" && totalDoctors > 0
+      ? `View All ${totalDoctors} Doctors`
+      : "View All Doctors";
 
   return (
     <section className="py-24 bg-background">
@@ -115,7 +82,7 @@ export default function TopDoctorsSection({
               variant="outline"
               className="rounded-full px-4 py-1 text-primary border-primary/30 bg-primary/5 font-semibold uppercase tracking-wider text-[11px]"
             >
-              Certified Specialists
+              Featured Clinicians
             </Badge>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
               Meet Our{" "}
@@ -124,8 +91,8 @@ export default function TopDoctorsSection({
               </span>
             </h2>
             <p className="text-muted-foreground text-base leading-relaxed">
-              Consult with board-certified practitioners who consistently
-              receive outstanding patient satisfaction ratings.
+              Browse sample practitioner profiles loaded directly from the
+              WellSpace database.
             </p>
           </div>
 
@@ -134,13 +101,32 @@ export default function TopDoctorsSection({
               variant="outline"
               className="rounded-full px-6 py-5 border-border/80 hover:bg-accent hover:border-primary/40 font-medium group transition-all"
             >
-              <span>View All 500+ Doctors</span>
+              <span>{ctaLabel}</span>
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {displayDoctors.length === 0 ? (
+          <Card className="rounded-2xl border border-dashed border-border/70 bg-card/60 p-10 text-center">
+            <CardContent className="p-0 space-y-3">
+              <p className="text-base font-semibold text-foreground">
+                No doctor profiles are currently available to display
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Visit the consultation directory to retry loading live profiles.
+              </p>
+              <div className="pt-2">
+                <Link href="/consultation">
+                  <Button variant="outline" className="rounded-full">
+                    Browse Doctor Directory
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {displayDoctors.map((doctor) => (
             <Card
               key={doctor.id}
@@ -194,24 +180,32 @@ export default function TopDoctorsSection({
 
                 {/* Rating & Reviews */}
                 <div className="flex items-center gap-1.5 text-xs pt-1 border-t border-border/40">
-                  <div className="flex text-amber-400">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`w-3.5 h-3.5 ${
-                          i < Math.floor(Number(doctor.rating))
-                            ? "fill-amber-400 text-amber-400"
-                            : "text-muted-foreground/30"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <span className="font-bold text-foreground ml-1">
-                    {doctor.rating}
-                  </span>
-                  <span className="text-muted-foreground">
-                    ({doctor.reviews})
-                  </span>
+                  {doctor.rating ? (
+                    <>
+                      <div className="flex text-amber-400">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-3.5 h-3.5 ${
+                              i < Math.floor(Number(doctor.rating))
+                                ? "fill-amber-400 text-amber-400"
+                                : "text-muted-foreground/30"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="font-bold text-foreground ml-1">
+                        {doctor.rating}
+                      </span>
+                      {doctor.reviews !== null && (
+                        <span className="text-muted-foreground">
+                          ({doctor.reviews})
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <span className="text-muted-foreground">No reviews yet</span>
+                  )}
                 </div>
 
                 {/* Action CTA */}
@@ -224,7 +218,8 @@ export default function TopDoctorsSection({
               </CardContent>
             </Card>
           ))}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

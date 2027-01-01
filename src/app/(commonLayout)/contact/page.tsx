@@ -15,14 +15,14 @@ import ContactForm from "./contact-form";
 
 export default function ContactPage() {
   return (
-    <main className="container mx-auto max-w-5xl space-y-12 px-4 py-16 sm:px-6">
+    <div className="container mx-auto max-w-5xl space-y-12 px-4 py-16 sm:px-6">
       <header className="space-y-4 text-center">
         <Badge
           variant="outline"
           className="rounded-full border-primary/30 bg-primary/5 px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary"
         >
           <MessageSquare className="mr-1 h-3 w-3" aria-hidden="true" />
-          24/7 Support Desk
+          Demo Support Desk
         </Badge>
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
           Contact{" "}
@@ -95,13 +95,13 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h2 className="text-sm font-bold text-foreground">
-                    24/7 Patient Hotline
+                    Sample Contact Line
                   </h2>
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     +880 1700-000000
                   </p>
                   <p className="mt-1 inline-block text-[10px] font-semibold uppercase tracking-wider text-emerald-500">
-                    Toll-free 24/7 Care
+                    Demo Placeholder Number
                   </p>
                 </div>
               </CardContent>
@@ -153,10 +153,10 @@ export default function ContactPage() {
                     Operating Schedule
                   </h2>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    Telehealth Consults: 24/7 Continuous
+                    Platform Demo: Available online as hosted
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    Support Desk: Mon - Sat (8 AM - 10 PM)
+                    Sample Desk Hours: Mon - Sat (8 AM - 10 PM)
                   </p>
                 </div>
               </CardContent>
@@ -164,6 +164,6 @@ export default function ContactPage() {
           </div>
         }
       />
-    </main>
+    </div>
   );
 }

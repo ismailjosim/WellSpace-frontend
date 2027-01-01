@@ -130,9 +130,10 @@ export default function HeroSection() {
 
             {/* Description */}
             <p className="text-base sm:text-lg text-slate-200/90 max-w-xl leading-relaxed">
-              Experience modern clinical care without delays. Describe your
-              symptoms, match with top-rated board-certified specialists, and
-              consult via encrypted HD video in minutes.
+              Describe your symptoms to explore matching specialties, browse
+              available clinicians, and schedule browser-based video visits in
+              one workspace. This is a demo telehealth project using sample
+              data.
             </p>
 
             {/* Action Buttons */}
@@ -147,45 +148,45 @@ export default function HeroSection() {
                 </Button>
               </Link>
 
-              <Link href="/consultation" className="w-full sm:w-auto">
+              <Link href="#specialties" className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   variant="outline"
                   className="w-full sm:w-auto rounded-full px-6 py-5 sm:px-7 sm:py-6 text-sm sm:text-base font-semibold bg-white/10 hover:bg-white/20 border-white/30 text-white backdrop-blur-md transition-all duration-300 cursor-pointer"
                 >
                   <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-1.5" />
-                  Book Appointment
+                  Explore Specialties
                 </Button>
               </Link>
             </div>
 
-            {/* Verified Trust Badges */}
+            {/* Platform Highlights */}
             <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-2 sm:gap-6 max-w-lg">
               <div>
                 <div className="text-xl sm:text-3xl font-extrabold text-white">
-                  50K+
+                  3 Roles
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-300/80 mt-0.5">
-                  Patients Served
+                  Patient, Doctor & Admin
                 </div>
               </div>
               <div>
                 <div className="text-xl sm:text-3xl font-extrabold text-white">
-                  1,000+
+                  WebRTC
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-300/80 mt-0.5">
-                  Verified Doctors
+                  Browser Video Calls
                 </div>
               </div>
               <div>
                 <div className="flex items-center gap-1">
                   <span className="text-xl sm:text-3xl font-extrabold text-white">
-                    4.9
+                    Demo
                   </span>
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-400" />
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-300/80 mt-0.5">
-                  Rating (12k+)
+                  Sample Data Build
                 </div>
               </div>
             </div>
@@ -300,7 +301,7 @@ export default function HeroSection() {
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-300/80 pt-1">
                   <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0" />
                   <span>
-                    Clinical privacy preserved. Zero diagnostic data stored.
+                    Demo AI suggestions only — not a medical diagnosis.
                   </span>
                 </div>
               </CardContent>

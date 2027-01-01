@@ -45,73 +45,6 @@ interface SpecialtyDisplayItem {
   iconUrl?: string | null;
 }
 
-const defaultSpecialties: SpecialtyDisplayItem[] = [
-  {
-    id: "1",
-    title: "Cardiology",
-    doctors: "45+ Doctors",
-    desc: "Heart & Vascular Health",
-    icon: HeartPulse,
-    iconUrl: null,
-  },
-  {
-    id: "2",
-    title: "Neurology",
-    doctors: "32+ Doctors",
-    desc: "Brain & Nervous System",
-    icon: Brain,
-    iconUrl: null,
-  },
-  {
-    id: "3",
-    title: "General Medicine",
-    doctors: "80+ Doctors",
-    desc: "Primary & Family Care",
-    icon: Stethoscope,
-    iconUrl: null,
-  },
-  {
-    id: "4",
-    title: "Pediatrics",
-    doctors: "38+ Doctors",
-    desc: "Child & Infant Care",
-    icon: Baby,
-    iconUrl: null,
-  },
-  {
-    id: "5",
-    title: "Ophthalmology",
-    doctors: "25+ Doctors",
-    desc: "Vision & Eye Care",
-    icon: Eye,
-    iconUrl: null,
-  },
-  {
-    id: "6",
-    title: "Orthopedics",
-    doctors: "30+ Doctors",
-    desc: "Bones & Joint Health",
-    icon: Bone,
-    iconUrl: null,
-  },
-  {
-    id: "7",
-    title: "Physiotherapy",
-    doctors: "28+ Doctors",
-    desc: "Rehabilitation & Mobility",
-    icon: Activity,
-    iconUrl: null,
-  },
-  {
-    id: "8",
-    title: "Mental Health",
-    doctors: "40+ Doctors",
-    desc: "Psychiatry & Therapy",
-    icon: User,
-    iconUrl: null,
-  },
-];
-
 interface SpecialistSectionProps {
   specialties?: Array<{
     id: string;
@@ -124,34 +57,34 @@ interface SpecialistSectionProps {
 export default function SpecialistsSection({
   specialties = [],
 }: SpecialistSectionProps) {
-  const displayItems: SpecialtyDisplayItem[] =
-    specialties && specialties.length > 0
-      ? specialties.map((item, idx) => {
-          const lower = item.title.toLowerCase();
-          const matchedIcon =
-            iconMap[lower] ||
-            Object.entries(iconMap).find(([k]) => lower.includes(k))?.[1] ||
-            ShieldPlus;
+  const displayItems: SpecialtyDisplayItem[] = specialties.map((item, idx) => {
+    const lower = item.title.toLowerCase();
+    const matchedIcon =
+      iconMap[lower] ||
+      Object.entries(iconMap).find(([k]) => lower.includes(k))?.[1] ||
+      ShieldPlus;
 
-          const docCount = item._count?.doctorSpecialties;
-          const doctorsLabel = docCount
-            ? `${docCount}+ Doctors`
-            : "Verified Specialists";
+    const docCount = item._count?.doctorSpecialties;
+    const doctorsLabel =
+      typeof docCount === "number" && docCount > 0
+        ? `${docCount} ${docCount === 1 ? "Doctor" : "Doctors"}`
+        : "Browse Clinicians";
 
-          return {
-            id: item.id || String(idx),
-            title: item.title,
-            iconUrl:
-              item.icon && item.icon.startsWith("http") ? item.icon : null,
-            icon: matchedIcon,
-            doctors: doctorsLabel,
-            desc: `Specialized clinical care & certified practitioners`,
-          };
-        })
-      : defaultSpecialties;
+    return {
+      id: item.id || String(idx),
+      title: item.title,
+      iconUrl: item.icon && item.icon.startsWith("http") ? item.icon : null,
+      icon: matchedIcon,
+      doctors: doctorsLabel,
+      desc: "Browse available specialists and consultation slots",
+    };
+  });
 
   return (
-    <section className="relative py-24 bg-linear-to-b from-background via-accent/30 to-background overflow-hidden">
+    <section
+      id="specialties"
+      className="relative py-24 bg-linear-to-b from-background via-accent/30 to-background overflow-hidden scroll-mt-20"
+    >
       {/* Subtle ambient light */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-75 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -170,12 +103,33 @@ export default function SpecialistsSection({
             </span>
           </h2>
           <p className="text-muted-foreground text-base leading-relaxed">
-            Connect directly with verified specialists across top medical
-            disciplines, available for same-day video appointments.
+            Filter the live doctor directory by medical discipline and explore
+            available appointment slots.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {displayItems.length === 0 ? (
+          <Card className="rounded-2xl border border-dashed border-border/70 bg-card/60 p-10 text-center">
+            <CardContent className="p-0 space-y-2">
+              <p className="text-base font-semibold text-foreground">
+                Specialties are temporarily unavailable
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Please browse the consultation directory directly or try again
+                shortly.
+              </p>
+              <div className="pt-3">
+                <Link
+                  href="/consultation"
+                  className="text-sm font-semibold text-primary hover:underline"
+                >
+                  Open Doctor Directory →
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {displayItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -225,7 +179,8 @@ export default function SpecialistsSection({
               </Link>
             );
           })}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -12,21 +12,21 @@ const steps = [
     icon: Search,
     title: "Find Your Specialist",
     description:
-      "Search by medical specialty, symptom, or use our smart AI triage to match with board-certified doctors in seconds.",
+      "Search by medical specialty, symptom, or use the AI suggestion widget to explore matching clinicians in the directory.",
   },
   {
     step: "02",
     icon: CalendarCheck,
     title: "Choose Convenient Slot",
     description:
-      "Select from live available doctor schedules for same-day video appointments or planned follow-up consultations.",
+      "Select from published doctor schedules for video appointments or planned follow-up consultations.",
   },
   {
     step: "03",
     icon: Video,
     title: "Consult & Get Care",
     description:
-      "Join secure HIPAA-compliant video room, consult directly, receive digital prescriptions and immediate clinical notes.",
+      "Join the browser-based WebRTC video room, chat during the call, and review digital prescriptions inside your dashboard.",
   },
 ];
 
