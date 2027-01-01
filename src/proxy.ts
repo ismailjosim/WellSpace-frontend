@@ -8,11 +8,16 @@ import {
   UserRole,
 } from "./lib/auth-utils";
 
-const ACCESS_TOKEN_SECRET =
-  process.env.ACCESS_TOKEN_SECRET ||
-  "7b9cdddfed5391cbc1d830621e7fda8be4bcee00b8264cee7203f940955544508e3a0c971d571f4acb3c81a277b496410d1b051e773dd796647658652edb65b9";
-
 export async function proxy(request: NextRequest) {
+  const secret = process.env.ACCESS_TOKEN_SECRET;
+  if (!secret) {
+    console.error("[Security] ACCESS_TOKEN_SECRET is not configured.");
+    return NextResponse.json(
+      { success: false, message: "Server authentication configuration error" },
+      { status: 500 },
+    );
+  }
+
   const { pathname } = request.nextUrl;
 
   // Retrieve tokens from request cookies
@@ -25,12 +30,14 @@ export async function proxy(request: NextRequest) {
 
   if (accessToken) {
     try {
-      const verifiedToken = jwt.verify(
-        accessToken,
-        ACCESS_TOKEN_SECRET,
-      ) as JwtPayload;
+      const verifiedToken = jwt.verify(accessToken, secret) as JwtPayload;
 
-      if (verifiedToken && typeof verifiedToken !== "string") {
+      if (
+        verifiedToken &&
+        typeof verifiedToken !== "string" &&
+        !verifiedToken.mfaRequired &&
+        (!verifiedToken.tokenType || verifiedToken.tokenType === "access")
+      ) {
         isTokenValid = true;
         const rawRole = (verifiedToken.role || "").toString().toUpperCase();
         userRole =

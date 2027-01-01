@@ -13,9 +13,7 @@ export async function GET() {
     return new Response("Unauthorized", { status: 401 });
   }
 
-  const backendStreamUrl = `${BACKEND_API_URL}/notifications/stream?token=${encodeURIComponent(
-    accessToken,
-  )}`;
+  const backendStreamUrl = `${BACKEND_API_URL}/notifications/stream`;
 
   try {
     const backendResponse = await fetch(backendStreamUrl, {
