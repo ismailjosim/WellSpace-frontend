@@ -239,7 +239,7 @@ const DoctorViewDetailDialog = ({
                     label="Appointment Fee"
                     value={
                       doctor?.appointmentFee
-                        ? `$${doctor.appointmentFee}`
+                        ? `৳${doctor.appointmentFee}`
                         : "Not specified"
                     }
                   />

@@ -9,9 +9,13 @@ import BookScheduleDialog from "./BookScheduleDialog";
 
 interface MySchedulesHeaderProps {
   availableSchedules: any[];
+  isVerified?: boolean;
 }
 
-const MySchedulesHeader = ({ availableSchedules }: MySchedulesHeaderProps) => {
+const MySchedulesHeader = ({
+  availableSchedules,
+  isVerified = true,
+}: MySchedulesHeaderProps) => {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -42,12 +46,20 @@ const MySchedulesHeader = ({ availableSchedules }: MySchedulesHeaderProps) => {
 
       <ManagementPageHeader
         title="My Schedules"
-        description="Manage your availability and time slots for patient consultations"
-        action={{
-          label: "Book Schedule",
-          icon: Plus,
-          onClick: handleOpenDialog,
-        }}
+        description={
+          isVerified
+            ? "Manage your availability and time slots for patient consultations"
+            : "Your credentials must be verified before opening consultation schedules"
+        }
+        action={
+          isVerified
+            ? {
+                label: "Book Schedule",
+                icon: Plus,
+                onClick: handleOpenDialog,
+              }
+            : undefined
+        }
       />
     </>
   );

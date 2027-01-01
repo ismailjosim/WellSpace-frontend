@@ -4,7 +4,7 @@ import { revalidateTag } from "next/cache";
 import { serverFetch } from "@/lib/server-fetch";
 import { setCookie } from "./tokenHandlers";
 import { parse } from "cookie";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import { verifyAccessToken } from "@/lib/JWTHandlers";
 import {
   getDefaultDashboardRoutes,
   isValidRedirectForRole,
@@ -134,7 +134,7 @@ export async function submitMfaChallenge(
       accessTokenObj?.["accessToken"] ||
       (result.data as { accessToken?: string })?.accessToken;
     const refreshTokenVal: string | undefined =
-      accessTokenObj?.["refreshToken"] ||
+      refreshTokenObj?.["refreshToken"] ||
       (result.data as { refreshToken?: string })?.refreshToken;
 
     if (!accessTokenVal || !refreshTokenVal) {
@@ -162,16 +162,11 @@ export async function submitMfaChallenge(
     });
 
     let userRole: UserRole = "PATIENT";
-    try {
-      const verifiedToken = jwt.decode(accessTokenVal) as JwtPayload;
-      if (verifiedToken && verifiedToken.role) {
-        userRole = verifiedToken.role as UserRole;
-      }
-    } catch {
-      // Fallback to role in response data
-      if (result.data?.user?.role) {
-        userRole = result.data.user.role as UserRole;
-      }
+    const verified = await verifyAccessToken(accessTokenVal);
+    if (verified.success && verified.payload?.role) {
+      userRole = verified.payload.role as UserRole;
+    } else if (result.data?.user?.role) {
+      userRole = result.data.user.role as UserRole;
     }
 
     const defaultRoute = getDefaultDashboardRoutes(userRole);

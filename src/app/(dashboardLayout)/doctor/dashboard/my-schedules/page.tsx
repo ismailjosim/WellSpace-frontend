@@ -5,6 +5,7 @@ import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import MySchedulesTable from "@/components/modules/Doctor/MySchedules/MyScheduleTable";
 import TablePagination from "@/components/shared/TablePagination";
 import { queryStringFormatter } from "@/lib/formatters.ts";
+import { getUserInfo } from "@/services/auth/getUserInfo";
 import {
   getAvailableSchedules,
   getDoctorOwnSchedules,
@@ -23,16 +24,22 @@ const DoctorMySchedulesPage = async ({
 }: DoctorMySchedulesPageProps) => {
   const params = await searchParams;
   const queryString = queryStringFormatter(params);
-  const myDoctorsScheduleResponse = await getDoctorOwnSchedules(queryString);
-  const availableSchedulesResponse = await getAvailableSchedules();
+  const [myDoctorsScheduleResponse, availableSchedulesResponse, userInfo] =
+    await Promise.all([
+      getDoctorOwnSchedules(queryString),
+      getAvailableSchedules(),
+      getUserInfo(),
+    ]);
 
   const schedules = myDoctorsScheduleResponse?.data || [];
   const meta = myDoctorsScheduleResponse?.meta;
   const totalPages = Math.ceil((meta?.total || 1) / (meta?.limit || 1));
+  const isVerified = userInfo?.doctor?.verificationStatus === "VERIFIED";
   return (
     <div className="space-y-6">
       <MySchedulesHeader
         availableSchedules={availableSchedulesResponse?.data || []}
+        isVerified={isVerified}
       />
 
       <MySchedulesFilters />

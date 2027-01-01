@@ -95,7 +95,7 @@ export default function TopDoctorsSection({
             rating: Number(doc.averageRating || 4.9).toFixed(1),
             reviews: doc.reviewCount || doc._count?.reviews || 85 + idx * 15,
             experience: `${doc.experience || 8} yrs exp`,
-            fee: `$${doc.appointmentFee || 60}`,
+            fee: `৳${doc.appointmentFee || 600}`,
             initials,
             profilePhoto:
               doc.profilePhoto && doc.profilePhoto.startsWith("http")

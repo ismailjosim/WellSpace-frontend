@@ -12,11 +12,15 @@ import {
 } from "@/components/ui/card";
 
 import { IDoctor } from "@/types/doctor.interface";
-import { Clock, DollarSign, Eye, MapPin, Star, Calendar } from "lucide-react";
+import { Banknote, Clock, Eye, MapPin, Star, Calendar } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import BookAppointmentDialog from "./BookAppointmentDialog";
-import { getInitials } from "../../../lib/formatters.ts";
+import {
+  formatBDT,
+  formatDoctorName,
+  getInitials,
+} from "../../../lib/formatters.ts";
 
 interface DoctorCardProps {
   doctor: IDoctor;
@@ -39,7 +43,7 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
 
             <div className="flex-1 min-w-0">
               <CardTitle className="text-lg font-bold text-foreground line-clamp-1">
-                Dr. {doctor.name}
+                {formatDoctorName(doctor.name)}
               </CardTitle>
               <CardDescription className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
                 {doctor.designation}
@@ -75,9 +79,9 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
               <span className="truncate">{doctor.experience} years exp</span>
             </div>
             <div className="flex items-center gap-1.5 text-muted-foreground">
-              <DollarSign className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+              <Banknote className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
               <span className="font-bold text-foreground">
-                ${doctor.appointmentFee}
+                {formatBDT(doctor.appointmentFee)}
               </span>
             </div>
           </div>

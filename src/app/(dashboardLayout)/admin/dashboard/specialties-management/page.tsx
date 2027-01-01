@@ -15,8 +15,10 @@ const SpecialtiesManagementPage = async ({
   const searchParamsObj = await searchParams;
   const queryStr = queryStringFormatter(searchParamsObj);
   const result = await getSpecialties(queryStr);
-  // calculate pagination
-  const totalPages = Math.ceil(result.meta.total / result.meta.limit);
+  const total = result?.meta?.total ?? 0;
+  const limit = result?.meta?.limit ?? 10;
+  const currentPage = result?.meta?.page ?? 1;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
   return (
     <div className="space-y-6">
       <SpecialtiesManagementHeader />
@@ -24,11 +26,8 @@ const SpecialtiesManagementPage = async ({
         <RefreshButton />
       </div>
       <Suspense fallback={<TableSkeleton columns={2} rows={10} />}>
-        <SpecialtiesTable specialties={result.data} />
-        <TablePagination
-          currentPage={result.meta.page}
-          totalPages={totalPages}
-        />
+        <SpecialtiesTable specialties={result?.data ?? []} />
+        <TablePagination currentPage={currentPage} totalPages={totalPages} />
       </Suspense>
     </div>
   );

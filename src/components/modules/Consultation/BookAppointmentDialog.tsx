@@ -16,6 +16,7 @@ import { format } from "date-fns";
 import { Calendar, Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { formatBDT, formatDoctorName } from "@/lib/formatters.ts";
 
 interface BookAppointmentDialogProps {
   doctor: IDoctor;
@@ -98,7 +99,9 @@ export default function BookAppointmentDialog({
       <DialogContent className="max-w-2xl max-h-[80vh]">
         <>
           <DialogHeader>
-            <DialogTitle>Book Appointment with Dr. {doctor.name}</DialogTitle>
+            <DialogTitle>
+              Book Appointment with {formatDoctorName(doctor.name)}
+            </DialogTitle>
             <DialogDescription>
               Select an available time slot for your consultation
             </DialogDescription>
@@ -110,7 +113,7 @@ export default function BookAppointmentDialog({
               <div>
                 <p className="font-medium">{doctor.designation}</p>
                 <p className="text-sm text-muted-foreground">
-                  Consultation Fee: ${doctor.appointmentFee}
+                  Consultation Fee: {formatBDT(doctor.appointmentFee)}
                 </p>
               </div>
             </div>

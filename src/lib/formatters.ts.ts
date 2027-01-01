@@ -11,6 +11,18 @@ export function getInitials(name?: string | null): string {
   return initials || "U";
 }
 
+export function formatDoctorName(name?: string | null): string {
+  if (!name || typeof name !== "string") return "Dr. Practitioner";
+  const trimmed = name.trim();
+  return /^Dr\.?\s+/i.test(trimmed) ? trimmed : `Dr. ${trimmed}`;
+}
+
+export function formatBDT(amount?: number | string | null): string {
+  const numeric = Number(amount ?? 0);
+  if (!Number.isFinite(numeric)) return "৳0";
+  return `৳${numeric.toLocaleString("en-BD", { maximumFractionDigits: 0 })}`;
+}
+
 export function formatDateTime(date: string | Date): string {
   return new Date(date).toLocaleString("en-US", {
     year: "numeric",
@@ -18,6 +30,7 @@ export function formatDateTime(date: string | Date): string {
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "UTC",
   });
 }
 

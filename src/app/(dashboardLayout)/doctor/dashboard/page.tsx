@@ -4,6 +4,7 @@ import { Stethoscope, Calendar, Clock, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { formatDoctorName } from "@/lib/formatters.ts";
 
 export default async function DoctorDashboardPage() {
   const userInfo = await getUserInfo();
@@ -19,7 +20,7 @@ export default async function DoctorDashboardPage() {
           </h1>
         </div>
         <p className="text-sm text-muted-foreground">
-          Welcome back, Dr. {doctor?.name || userInfo?.name || "Practitioner"}.
+          Welcome back, {formatDoctorName(doctor?.name || userInfo?.name)}.
           Manage your appointments, consultation rooms, and schedule slots.
         </p>
       </div>
@@ -45,7 +46,7 @@ export default async function DoctorDashboardPage() {
             <p className="text-xs text-muted-foreground mb-3">
               Review patients booked for live telemedicine consultations.
             </p>
-            <Link href="/doctor/dashboard/my-appointments">
+            <Link href="/doctor/dashboard/appointments">
               <Button size="sm" variant="outline" className="w-full text-xs">
                 View Appointments
               </Button>
@@ -83,7 +84,7 @@ export default async function DoctorDashboardPage() {
             <p className="text-xs text-muted-foreground mb-3">
               Review issued clinical prescriptions and patient follow-up dates.
             </p>
-            <Link href="/doctor/dashboard/my-prescriptions">
+            <Link href="/doctor/dashboard/prescriptions">
               <Button size="sm" variant="outline" className="w-full text-xs">
                 View Prescriptions
               </Button>

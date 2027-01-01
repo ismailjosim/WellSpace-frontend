@@ -35,15 +35,39 @@ export default function ContactForm({ contactInformation }: ContactFormProps) {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsSubmitting(true);
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const subject = String(formData.get("subject") || "").trim();
+    const message = String(formData.get("message") || "").trim();
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      toast.success(
-        "Thank you! Your message has been received by our support team.",
-      );
-    }, 1000);
+    if (!name || !email || !subject || !message) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    const mailtoBody = [
+      `Department: ${selectedDepartment.name}`,
+      `From: ${name} (${email})`,
+      phone ? `Phone: ${phone}` : null,
+      "",
+      message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const mailtoUrl = `mailto:${selectedDepartment.email}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(mailtoBody)}`;
+
+    window.location.href = mailtoUrl;
+    setIsSubmitting(false);
+    setSubmitted(true);
+    toast.info(
+      `Your email client was opened to message ${selectedDepartment.email}.`,
+    );
   };
 
   return (

@@ -48,7 +48,15 @@ const maritalStatusOptions = ["SINGLE", "MARRIED"];
 const formatEnum = (value?: string | null) =>
   value ? value.replaceAll("_", " ") : "Not provided";
 
-const yesNo = (value?: boolean | null) => (value ? "Yes" : "No");
+const yesNo = (
+  hasHealthRecord: boolean,
+  value?: boolean | null,
+) => {
+  if (!hasHealthRecord || value === null || value === undefined) {
+    return "Not provided";
+  }
+  return value ? "Yes" : "No";
+};
 
 const toInputDate = (value?: string) => {
   if (!value) return "";
@@ -58,6 +66,7 @@ const toInputDate = (value?: string) => {
 };
 
 function HealthSnapshot({ healthData }: { healthData?: IPatientHealthData }) {
+  const hasRecord = Boolean(healthData);
   const stats = [
     { label: "Blood Group", value: formatEnum(healthData?.bloodGroup) },
     {
@@ -67,10 +76,13 @@ function HealthSnapshot({ healthData }: { healthData?: IPatientHealthData }) {
           ? `${healthData?.height || "-"} cm / ${healthData?.weight || "-"} kg`
           : "Not provided",
     },
-    { label: "Allergies", value: yesNo(healthData?.hasAllergies) },
-    { label: "Diabetes", value: yesNo(healthData?.hasDiabetes) },
-    { label: "Smoking", value: yesNo(healthData?.smokingStatus) },
-    { label: "Past Surgeries", value: yesNo(healthData?.hasPastSurgeries) },
+    { label: "Allergies", value: yesNo(hasRecord, healthData?.hasAllergies) },
+    { label: "Diabetes", value: yesNo(hasRecord, healthData?.hasDiabetes) },
+    { label: "Smoking", value: yesNo(hasRecord, healthData?.smokingStatus) },
+    {
+      label: "Past Surgeries",
+      value: yesNo(hasRecord, healthData?.hasPastSurgeries),
+    },
   ];
 
   return (
@@ -200,10 +212,13 @@ export default function HealthRecordsClient({
                   <select
                     id="gender"
                     name="gender"
-                    defaultValue={healthData?.gender || "MALE"}
+                    defaultValue={healthData?.gender || ""}
                     className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
                     required
                   >
+                    <option value="" disabled>
+                      Select gender
+                    </option>
                     {genderOptions.map((option) => (
                       <option key={option} value={option}>
                         {formatEnum(option)}
@@ -226,10 +241,13 @@ export default function HealthRecordsClient({
                   <select
                     id="bloodGroup"
                     name="bloodGroup"
-                    defaultValue={healthData?.bloodGroup || "O_POSITIVE"}
+                    defaultValue={healthData?.bloodGroup || ""}
                     className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
                     required
                   >
+                    <option value="" disabled>
+                      Select blood group
+                    </option>
                     {bloodGroups.map((option) => (
                       <option key={option} value={option}>
                         {formatEnum(option)}
@@ -242,9 +260,10 @@ export default function HealthRecordsClient({
                   <select
                     id="maritalStatus"
                     name="maritalStatus"
-                    defaultValue={healthData?.maritalStatus || "SINGLE"}
+                    defaultValue={healthData?.maritalStatus || ""}
                     className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
                   >
+                    <option value="">Not specified</option>
                     {maritalStatusOptions.map((option) => (
                       <option key={option} value={option}>
                         {formatEnum(option)}

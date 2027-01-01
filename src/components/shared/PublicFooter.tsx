@@ -151,8 +151,7 @@ const PublicFooter = () => {
         {/* Bottom Bar */}
         <div className="border-t border-border/40 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-3">
           <p>
-            © {new Date().getFullYear()} WellSpace Health Technologies. All
-            rights reserved.
+            © 2027 WellSpace Health Technologies. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1 text-primary">

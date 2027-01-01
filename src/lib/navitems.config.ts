@@ -224,12 +224,6 @@ export const getNavItemsByRole = (
           title: "Pharmacy",
           items: [
             {
-              title: "Shop Overview",
-              href: "/shop/dashboard",
-              icon: "LayoutDashboard",
-              roles: ["SHOP_MANAGER", "SHOP_ASSISTANT"],
-            },
-            {
               title: "Medicine Catalog",
               href: "/shop/dashboard/medicines",
               icon: "Pill",
