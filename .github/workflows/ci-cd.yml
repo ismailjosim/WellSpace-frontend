@@ -35,7 +35,7 @@ jobs:
         run: pnpm run lint
 
       - name: Run TypeScript check
-        run: pnpm exec tsc --noEmit
+        run: pnpm exec next typegen && pnpm exec tsc --noEmit
 
       - name: Test Next.js production build
         env:
