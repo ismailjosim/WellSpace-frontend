@@ -1,11 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { formatBDT, formatDoctorName } from "@/lib/formatters.ts";
 import { IDoctor } from "@/types/doctor.interface";
+import BookAppointmentDialog from "@/components/modules/Consultation/BookAppointmentDialog";
 import {
   Briefcase,
   Calendar,
-  DollarSign,
   GraduationCap,
   Hospital,
   Mail,
@@ -19,13 +24,20 @@ interface DoctorProfileContentProps {
 }
 
 const DoctorProfileContent = ({ doctor }: DoctorProfileContentProps) => {
+  const [showBookingModal, setShowBookingModal] = useState(false);
+
   const initials = doctor.name
+    .replace(/^(Dr\.|Doctor)\s*/i, "")
     .split(" ")
     .map((n) => n[0])
     .join("")
     .toUpperCase()
     .slice(0, 2);
-  console.log(doctor.doctorSpecialties);
+
+  const hasContactDetails = Boolean(
+    doctor.email || doctor.contactNumber || doctor.address,
+  );
+
   return (
     <div className="space-y-6">
       {/* Doctor Header Card */}
@@ -55,7 +67,9 @@ const DoctorProfileContent = ({ doctor }: DoctorProfileContentProps) => {
             {/* Doctor Info */}
             <div className="flex-1 space-y-4">
               <div>
-                <h1 className="text-3xl font-bold">{doctor.name}</h1>
+                <h1 className="text-3xl font-bold">
+                  {formatDoctorName(doctor.name)}
+                </h1>
                 <p className="text-muted-foreground mt-1">
                   {doctor.designation}
                 </p>
@@ -65,32 +79,38 @@ const DoctorProfileContent = ({ doctor }: DoctorProfileContentProps) => {
               {doctor.doctorSpecialties &&
                 doctor.doctorSpecialties.length > 0 && (
                   <div className="flex flex-wrap gap-2">
-                    {doctor.doctorSpecialties.map((specialty) => (
+                    {doctor.doctorSpecialties.map((specialty, idx) => (
                       <Badge
-                        className="bg-primary text-white"
-                        key={specialty.specialtiesId}
+                        className="bg-primary text-primary-foreground"
+                        key={
+                          specialty.specialtiesId ||
+                          specialty.specialties?.id ||
+                          specialty.title ||
+                          idx
+                        }
                         variant="secondary"
                       >
-                        {specialty?.title || "Specialty"}
+                        {specialty?.title ||
+                          specialty?.specialties?.title ||
+                          "Specialty"}
                       </Badge>
                     ))}
                   </div>
                 )}
 
               {/* Rating & Fee */}
-              <div className="flex flex-wrap gap-4">
-                {doctor.averageRating && (
-                  <div className="flex items-center gap-2">
-                    <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                    <span className="font-semibold">
-                      {doctor.averageRating.toFixed(1)}
-                    </span>
-                  </div>
-                )}
-                <div className="flex items-center gap-2 text-primary">
-                  <DollarSign className="h-5 w-5" />
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                   <span className="font-semibold">
-                    ${doctor.appointmentFee}
+                    {doctor.averageRating
+                      ? doctor.averageRating.toFixed(1)
+                      : "New"}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 text-primary">
+                  <span className="font-semibold">
+                    {formatBDT(doctor.appointmentFee)}
                   </span>
                   <span className="text-sm text-muted-foreground">
                     per visit
@@ -98,37 +118,53 @@ const DoctorProfileContent = ({ doctor }: DoctorProfileContentProps) => {
                 </div>
               </div>
 
-              {/* {!isModal && (
-                <div className="flex gap-4">
-                  <Button>Book Appointment</Button>
-                  <Button variant="outline">View Schedule</Button>
-                </div>
-              )} */}
+              <div className="flex gap-3 pt-1">
+                <Button onClick={() => setShowBookingModal(true)}>
+                  <Calendar className="mr-2 h-4 w-4" />
+                  Book Appointment
+                </Button>
+              </div>
             </div>
           </div>
         </CardContent>
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {/* Contact Information */}
+        {/* Practice / Contact Information */}
         <Card>
           <CardHeader>
-            <CardTitle>Contact Information</CardTitle>
+            <CardTitle>
+              {hasContactDetails ? "Contact Information" : "Consultation Access"}
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="flex items-center gap-3">
-              <Mail className="h-5 w-5 text-muted-foreground" />
-              <span>{doctor.email}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <Phone className="h-5 w-5 text-muted-foreground" />
-              <span>{doctor.contactNumber}</span>
-            </div>
-            {doctor.address && (
-              <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-muted-foreground mt-1" />
-                <span>{doctor.address}</span>
-              </div>
+            {hasContactDetails ? (
+              <>
+                {doctor.email && (
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-5 w-5 text-muted-foreground" />
+                    <span>{doctor.email}</span>
+                  </div>
+                )}
+                {doctor.contactNumber && (
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-5 w-5 text-muted-foreground" />
+                    <span>{doctor.contactNumber}</span>
+                  </div>
+                )}
+                {doctor.address && (
+                  <div className="flex items-start gap-3">
+                    <MapPin className="h-5 w-5 text-muted-foreground mt-1" />
+                    <span>{doctor.address}</span>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Verified telehealth practitioner. Direct clinic contact details
+                and consultation room link become available after booking an
+                appointment.
+              </p>
             )}
           </CardContent>
         </Card>
@@ -159,15 +195,17 @@ const DoctorProfileContent = ({ doctor }: DoctorProfileContentProps) => {
                 <p className="font-semibold">{doctor.currentWorkingPlace}</p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <Calendar className="h-5 w-5 text-muted-foreground" />
-              <div>
-                <p className="text-sm text-muted-foreground">
-                  Registration Number
-                </p>
-                <p className="font-semibold">{doctor.registrationNumber}</p>
+            {doctor.registrationNumber && (
+              <div className="flex items-center gap-3">
+                <Calendar className="h-5 w-5 text-muted-foreground" />
+                <div>
+                  <p className="text-sm text-muted-foreground">
+                    Registration Number
+                  </p>
+                  <p className="font-semibold">{doctor.registrationNumber}</p>
+                </div>
               </div>
-            </div>
+            )}
           </CardContent>
         </Card>
       </div>
@@ -184,6 +222,12 @@ const DoctorProfileContent = ({ doctor }: DoctorProfileContentProps) => {
           <p className="text-muted-foreground">{doctor.qualification}</p>
         </CardContent>
       </Card>
+
+      <BookAppointmentDialog
+        doctor={doctor}
+        isOpen={showBookingModal}
+        onClose={() => setShowBookingModal(false)}
+      />
     </div>
   );
 };

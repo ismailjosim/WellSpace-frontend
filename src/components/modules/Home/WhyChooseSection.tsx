@@ -14,62 +14,59 @@ import {
 const features = [
   {
     icon: ShieldCheck,
-    title: "100% Board-Certified Doctors",
+    title: "Admin Credential Review",
     description:
-      "Every practitioner undergoes rigorous medical license verification and clinical background credentialing.",
+      "Clinician accounts support license numbers, specialty tagging, and admin approval workflows before appearing publicly.",
   },
   {
     icon: Lock,
-    title: "HIPAA & Bank-Grade Security",
+    title: "Role-Based Access & Auth",
     description:
-      "Your medical history, live consultation audio/video, and diagnostic reports remain end-to-end encrypted.",
+      "Protected with HTTP-only JWT cookies, separate MFA/reset tokens, and server-side role and record ownership checks.",
   },
   {
     icon: Clock,
-    title: "Instant Same-Day Bookings",
+    title: "Slot-Based Appointment Booking",
     description:
-      "Connect with qualified doctors in as little as 15 minutes without sitting in crowded waiting rooms.",
+      "Patients pick directly from published doctor schedules with appointment status tracking and cancellation controls.",
   },
   {
     icon: FileCheck2,
-    title: "Digital Prescriptions & Invoices",
+    title: "Digital Prescriptions & Records",
     description:
-      "Download verifiable digital prescriptions with dosage guidelines and itemized insurance receipts instantly.",
+      "Clinicians issue structured prescriptions with dosage instructions that patients can view and print from their dashboard.",
   },
   {
     icon: Award,
-    title: "Continuous Follow-Up Care",
+    title: "Browser Video Consultations",
     description:
-      "Automatic clinical checkpoint reminders ensure you never miss scheduled follow-ups and recovery milestones.",
+      "Join WebRTC video calls with screen sharing and real-time chat right inside the app — no external call app required.",
   },
   {
     icon: HeartPulse,
-    title: "Transparent Pricing, No Hidden Fees",
+    title: "Transparent BDT Pricing",
     description:
-      "Clear upfront consultation rates with flexible card payments and 24-hour full refund guarantees.",
+      "Consultation fees are shown upfront in BDT (৳) with Stripe test-mode checkout and Cash on Delivery for medicine orders.",
   },
 ];
 
 export default function WhyChooseSection() {
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
+    <section className="py-24 bg-background/85 relative overflow-hidden">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 min-w-0">
-        <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
+        <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
           <Badge
             variant="outline"
-            className="rounded-full px-4 py-1 text-primary border-primary/30 bg-primary/5 font-semibold uppercase tracking-wider text-[11px]"
+            className="rounded-full px-3.5 py-1 text-primary border-primary/30 bg-primary/5 font-medium text-xs"
           >
-            Clinical Reliability
+            Platform Architecture
           </Badge>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Why Thousands Trust{" "}
-            <span className="bg-linear-to-r from-primary to-cyan-500 bg-clip-text text-transparent">
-              WellSpace
-            </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+            Core Features of WellSpace
           </h2>
           <p className="text-muted-foreground text-base leading-relaxed">
-            Engineered to combine clinical precision with unmatched patient
-            convenience and privacy.
+            Built as a full-stack telehealth demo combining scheduling, WebRTC
+            video calls, prescriptions, and role-based dashboards.
           </p>
         </div>
 

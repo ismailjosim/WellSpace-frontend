@@ -286,9 +286,10 @@ export default function RefundPolicyPage() {
               </li>
               <li>
                 <strong className="text-foreground">
-                  Digital Mobile Wallets (bKash / Nagad / Apple Pay):
+                  Cash on Delivery (Medicine Store):
                 </strong>{" "}
-                24 to 48 business hours.
+                No online refund is required when orders are canceled prior to
+                dispatch.
               </li>
             </ul>
           </div>
@@ -301,8 +302,8 @@ export default function RefundPolicyPage() {
           Need Help with a Billing Dispute or Refund?
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto">
-          Our dedicated patient advocacy and billing coordination team is on
-          standby 24/7 to resolve questions swiftly.
+          Submit a message through our contact page for questions about
+          payments or booking status.
         </p>
         <div className="flex flex-wrap justify-center gap-4 pt-2">
           <Button asChild className="rounded-full px-6 font-semibold shadow-xs">

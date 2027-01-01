@@ -1,10 +1,13 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { formatDoctorName } from "@/lib/formatters.ts";
 import { IPrescription } from "@/types/prescription.interface";
 import { format } from "date-fns";
-import { Calendar, Clock, FileText, User } from "lucide-react";
+import { ArrowRight, Calendar, Clock, FileText, User } from "lucide-react";
+import Link from "next/link";
 
 interface PatientPrescriptionsListProps {
   prescriptions: IPrescription[];
@@ -45,11 +48,8 @@ export default function PatientPrescriptionsList({
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-semibold text-lg truncate">
-                {prescription.doctor?.name || "N/A"}
+                {formatDoctorName(prescription.doctor?.name)}
               </h3>
-              <p className="text-sm text-muted-foreground truncate">
-                {prescription.doctor?.email || "N/A"}
-              </p>
               {prescription.doctor?.designation && (
                 <p className="text-xs text-muted-foreground mt-1">
                   {prescription.doctor.designation}
@@ -90,7 +90,7 @@ export default function PatientPrescriptionsList({
             <div className="mb-4">
               <Badge
                 variant="outline"
-                className="border-blue-500 text-blue-700 bg-blue-50"
+                className="border-blue-500 text-blue-700 bg-blue-50 dark:border-blue-700 dark:text-blue-300 dark:bg-blue-950/40"
               >
                 <Calendar className="h-3 w-3 mr-1" />
                 Follow-up: {format(new Date(prescription.followUpDate), "PPP")}
@@ -98,12 +98,18 @@ export default function PatientPrescriptionsList({
             </div>
           )}
 
-          {/* Prescribed Date */}
-          <div className="flex items-center gap-2 text-xs text-muted-foreground pt-3 border-t">
-            <Clock className="h-3 w-3" />
-            <span>
+          {/* Prescribed Date & Detail Link */}
+          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground pt-3 border-t">
+            <span className="flex items-center gap-1.5">
+              <Clock className="h-3 w-3" />
               Prescribed on {format(new Date(prescription.createdAt), "PPP")}
             </span>
+            <Link href={`/dashboard/my-prescriptions/${prescription.id}`}>
+              <Button variant="ghost" size="sm" className="h-7 px-2 text-xs">
+                View Details
+                <ArrowRight className="ml-1 h-3 w-3" />
+              </Button>
+            </Link>
           </div>
         </Card>
       ))}

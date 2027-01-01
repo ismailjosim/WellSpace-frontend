@@ -1,7 +1,6 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
@@ -12,7 +11,7 @@ import { getIconComponent } from "@/lib/icon-mapper";
 import { cn } from "@/lib/utils";
 import { NavSection } from "@/types/dashboard.interface";
 import { UserInfo } from "@/types/user.interface";
-import { PanelLeftClose, PanelLeftOpen, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/shared/BrandLogo";
@@ -30,7 +29,7 @@ const DashboardSidebarContent = ({
   dashboardHome,
 }: DashboardSidebarContentProps) => {
   const pathname = usePathname();
-  const { isCollapsed, toggleSidebar } = useDashboardSidebar();
+  const { isCollapsed } = useDashboardSidebar();
 
   return (
     <aside
@@ -52,19 +51,6 @@ const DashboardSidebarContent = ({
           textSize="md"
           subtitle="Workspace"
         />
-
-        {!isCollapsed && (
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleSidebar}
-            className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
-            title="Fold sidebar"
-          >
-            <PanelLeftClose className="h-4 w-4" />
-            <span className="sr-only">Fold sidebar</span>
-          </Button>
-        )}
       </div>
 
       {/* Navigation */}
@@ -199,17 +185,6 @@ const DashboardSidebarContent = ({
                 </p>
               </TooltipContent>
             </Tooltip>
-
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleSidebar}
-              className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
-              title="Unfold sidebar"
-            >
-              <PanelLeftOpen className="h-4 w-4" />
-              <span className="sr-only">Unfold sidebar</span>
-            </Button>
           </div>
         ) : (
           <div className="flex items-center gap-3 p-2 rounded-xl bg-accent/40 border border-border/40">

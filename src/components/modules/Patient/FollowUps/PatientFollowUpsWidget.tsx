@@ -189,7 +189,7 @@ export default function PatientFollowUpsWidget({
                         {new Date(item.followUpDate).toLocaleDateString()}
                       </span>
                       <span>
-                        Consultation Fee: ${item.doctor.appointmentFee}
+                        Consultation Fee: ৳{item.doctor.appointmentFee}
                       </span>
                     </div>
                   </div>

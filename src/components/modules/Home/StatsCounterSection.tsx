@@ -1,60 +1,65 @@
 "use client";
 
-import { Users, Video, Star, Clock } from "lucide-react";
+import { Users, Stethoscope, Video, FileCheck2 } from "lucide-react";
 
-const stats = [
-  {
-    icon: Users,
-    value: "500+",
-    label: "Verified Doctors",
-    sublabel: "Across 45+ medical specialties",
-  },
-  {
-    icon: Video,
-    value: "120k+",
-    label: "Consultations Done",
-    sublabel: "Over 99.9% video call uptime",
-  },
-  {
-    icon: Star,
-    value: "98.7%",
-    label: "Patient Satisfaction",
-    sublabel: "Rated 4.8/5 on average",
-  },
-  {
-    icon: Clock,
-    value: "< 15 Min",
-    label: "Fast Same-Day Care",
-    sublabel: "Immediate emergency triage",
-  },
-];
+interface StatsCounterSectionProps {
+  doctorCount?: number;
+  specialtyCount?: number;
+}
 
-export default function StatsCounterSection() {
+export default function StatsCounterSection({
+  doctorCount = 0,
+  specialtyCount = 0,
+}: StatsCounterSectionProps) {
+  const stats = [
+    {
+      icon: Users,
+      value: doctorCount > 0 ? String(doctorCount) : "—",
+      label: "Listed Clinicians",
+      sublabel: "Active clinicians in our directory",
+    },
+    {
+      icon: Stethoscope,
+      value: specialtyCount > 0 ? String(specialtyCount) : "—",
+      label: "Medical Specialties",
+      sublabel: "Filterable inside the directory",
+    },
+    {
+      icon: Video,
+      value: "WebRTC",
+      label: "Browser Video Calls",
+      sublabel: "No third-party call app required",
+    },
+    {
+      icon: FileCheck2,
+      value: "RBAC",
+      label: "Role-Based Dashboards",
+      sublabel: "Patient, doctor, admin & pharmacy",
+    },
+  ];
   return (
-    <section className="py-16 bg-primary text-primary-foreground relative overflow-hidden">
-      {/* Ambient background circles */}
-      <div className="absolute -right-20 -top-20 w-80 h-80 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-
+    <section className="py-16 bg-primary/[0.06] dark:bg-slate-900/80 text-foreground border-y border-primary/15 dark:border-slate-800 relative overflow-hidden transition-colors">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 relative">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
           {stats.map((stat, i) => {
             const Icon = stat.icon;
             return (
               <div
                 key={i}
-                className="space-y-2 p-4 rounded-2xl bg-white/5 backdrop-blur-xs border border-white/10"
+                className="space-y-2 p-5 rounded-2xl bg-card/90 dark:bg-slate-800/75 border border-border/80 dark:border-slate-700/80 shadow-xs"
               >
-                <div className="mx-auto h-10 w-10 rounded-full bg-white/10 flex items-center justify-center mb-3">
-                  <Icon className="w-5 h-5 text-white" />
+                <div className="mx-auto h-10 w-10 rounded-full bg-primary/12 text-primary flex items-center justify-center mb-3">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <div className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+                <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                   {stat.value}
                 </div>
-                <div className="text-sm sm:text-base font-bold text-white/95">
+                <div className="text-sm sm:text-base font-semibold text-foreground/90">
                   {stat.label}
                 </div>
-                <div className="text-xs text-white/70">{stat.sublabel}</div>
+                <div className="text-xs text-muted-foreground">
+                  {stat.sublabel}
+                </div>
               </div>
             );
           })}

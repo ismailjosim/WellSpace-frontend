@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export default function EmergencyUrgentCareBanner() {
   return (
     <aside
-      aria-label="Emergency and 24/7 virtual triage support"
+      aria-label="Emergency guidance notice"
       className="w-full max-w-7xl mx-auto px-4 sm:px-6 my-12"
     >
       <div className="rounded-3xl border border-destructive/30 bg-destructive/5 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
@@ -21,17 +21,16 @@ export default function EmergencyUrgentCareBanner() {
                 Urgent Care Notice
               </span>
               <span className="text-xs text-muted-foreground">
-                24/7 Clinical Support
+                Not for Emergencies
               </span>
             </div>
             <h3 className="text-xl font-bold text-foreground">
-              Need Immediate Medical Guidance?
+              Need Immediate Medical Help?
             </h3>
             <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
-              For acute, non-life-threatening symptoms, book an instant
-              consultation with our on-call general physicians. If you are
-              experiencing chest pain, severe shortness of breath, or trauma,
-              please contact your local emergency services (911 / 999)
+              This telehealth platform is not intended for medical emergencies.
+              If you are experiencing chest pain, severe shortness of breath, or
+              trauma, please call your local emergency services (999 / 911)
               immediately.
             </p>
           </div>
@@ -44,13 +43,13 @@ export default function EmergencyUrgentCareBanner() {
               className="border-destructive/30 text-destructive hover:bg-destructive/10 rounded-full font-medium"
             >
               <AlertCircle className="w-4 h-4 mr-1.5" />
-              Fast Virtual Triage
+              Browse General Physicians
             </Button>
           </Link>
           <Link href="/contact">
             <Button className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 font-medium shadow-sm">
               <PhoneCall className="w-4 h-4 mr-1.5" />
-              Call Hotline
+              Contact Support
             </Button>
           </Link>
         </div>

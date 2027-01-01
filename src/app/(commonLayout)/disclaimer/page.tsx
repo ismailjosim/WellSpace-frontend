@@ -202,8 +202,9 @@ export default function MedicalDisclaimerPage() {
                 Have questions about telehealth appropriateness?
               </p>
               <p className="text-xs text-muted-foreground">
-                Our clinical triage coordinators are available 24/7 to help
-                guide non-emergency inquiries.
+                This platform is not monitored for emergency triage. Use the
+                contact form for general inquiries or call 999 / 911 in an
+                emergency.
               </p>
             </div>
           </div>

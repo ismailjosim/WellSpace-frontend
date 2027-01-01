@@ -744,7 +744,7 @@ export default function LiveConsultationRoom({
 
               <div className="mt-4 flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-sm">
                 <Wifi className="h-3.5 w-3.5 text-primary" />
-                <span>End-to-End Encrypted Telehealth Call</span>
+                <span>WebRTC Peer Video Call</span>
               </div>
             </div>
           )}

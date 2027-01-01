@@ -120,19 +120,22 @@ export const registerUser = async (
     // -----------------------------
     // 🔹 6. Set cookies
     // -----------------------------
+    const isProduction = process.env.NODE_ENV === "production";
+
     await setCookie("accessToken", accessTokenObj.accessToken, {
-      secure: true,
+      secure: isProduction,
       httpOnly: true,
       maxAge: parseInt(accessTokenObj["Max-Age"]) || undefined,
       path: accessTokenObj.Path || "/",
-      sameSite: accessTokenObj["SameSite"] || "none",
+      sameSite: isProduction ? accessTokenObj["SameSite"] || "none" : "lax",
     });
 
     await setCookie("refreshToken", refreshTokenObj.refreshToken, {
-      secure: true,
+      secure: isProduction,
       httpOnly: true,
       maxAge: parseInt(refreshTokenObj["Max-Age"]) || undefined,
-      sameSite: refreshTokenObj["SameSite"] || "none",
+      path: refreshTokenObj.Path || "/",
+      sameSite: isProduction ? refreshTokenObj["SameSite"] || "none" : "lax",
     });
 
     // -----------------------------

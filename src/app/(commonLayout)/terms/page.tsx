@@ -100,8 +100,7 @@ export default function TermsOfServicePage() {
         <>
           <p>
             Consultation fees must be settled prior to appointment slot
-            confirmation via our integrated PCI-DSS Level 1 payment processors
-            (Stripe, SSLCommerz).
+            confirmation via Stripe checkout.
           </p>
           <p className="mt-2">
             Patients may cancel an appointment up to 24 hours prior to the

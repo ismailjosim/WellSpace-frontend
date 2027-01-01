@@ -110,7 +110,7 @@ export default function AppointmentDoctorCard({
               Consultation Fee
             </span>
             <span className="text-xl font-bold text-blue-600">
-              ${doctor.appointmentFee}
+              ৳{doctor.appointmentFee}
             </span>
           </div>
         </div>

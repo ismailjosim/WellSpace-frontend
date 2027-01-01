@@ -108,7 +108,7 @@ const DoctorInformationCard = ({ appointment }: DoctorInformationCardProps) => (
                 Consultation Fee
               </span>
               <span className="text-xl font-bold text-blue-700 dark:text-blue-300">
-                ${appointment.doctor.appointmentFee}
+                ৳{appointment.doctor.appointmentFee}
               </span>
             </div>
           </div>

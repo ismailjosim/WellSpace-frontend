@@ -15,11 +15,16 @@ export type RouteConfig = {
   patterns: RegExp[];
 };
 
-export const authRoutes = ["/login", "/register", "/forgot-password"];
+export const authRoutes = [
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/forget-passoword",
+];
 
 export const commonProtectedRoutes: RouteConfig = {
   exact: ["/my-profile", "/settings", "/change-password", "/reset-password"],
-  patterns: [],
+  patterns: [/^\/notifications/, /^\/consultation\/room/],
 };
 
 export const doctorProtectedRoutes: RouteConfig = {

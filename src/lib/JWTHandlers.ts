@@ -5,10 +5,27 @@ import jwt, { JwtPayload } from "jsonwebtoken";
 
 export const verifyAccessToken = async (token: string) => {
   try {
-    const verifiedAccessToken = jwt.verify(
-      token,
-      process.env.ACCESS_TOKEN_SECRET as string,
-    ) as JwtPayload;
+    const secret = process.env.ACCESS_TOKEN_SECRET;
+    if (!secret) {
+      return {
+        success: false,
+        message: "Server authentication secret is not configured",
+      };
+    }
+
+    const verifiedAccessToken = jwt.verify(token, secret) as JwtPayload;
+    if (
+      !verifiedAccessToken ||
+      typeof verifiedAccessToken === "string" ||
+      verifiedAccessToken.mfaRequired ||
+      (verifiedAccessToken.tokenType &&
+        verifiedAccessToken.tokenType !== "access")
+    ) {
+      return {
+        success: false,
+        message: "Invalid access token",
+      };
+    }
 
     return {
       success: true,

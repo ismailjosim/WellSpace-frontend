@@ -92,7 +92,7 @@ export default function MedicineCatalogManager({
                   required
                   minLength={2}
                   maxLength={120}
-                  placeholder={`Add a ${label.toLowerCase().replace(/s$/, "")}`}
+                  placeholder={`Add a ${label.toLowerCase().replace(/ies$/i, "y").replace(/s$/i, "")}`}
                 />
                 <Button disabled={busy === type}>
                   {busy === type ? "Saving…" : "Add"}

@@ -35,7 +35,7 @@ export default function PatientRightsPage() {
       icon: Lock,
       title: "Strict Confidentiality & Data Privacy",
       description:
-        "Your electronic protected health information (ePHI), clinical consultations, and medical history are safeguarded with AES-256 encryption and strict access governance.",
+        "Account data, clinical consultations, and medical history are protected with role-based access control, HTTP-only session cookies, and server-side ownership checks.",
     },
     {
       icon: Award,

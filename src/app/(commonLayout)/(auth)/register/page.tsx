@@ -4,7 +4,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 
@@ -20,9 +19,9 @@ const RegisterPage = () => {
             <BrandLogo href="/" textSize="xl" />
           </div>
           <div className="space-y-1">
-            <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Create Your Account
-            </CardTitle>
+            </h1>
             <CardDescription className="text-sm text-muted-foreground">
               Join WellSpace to access verified clinicians and telehealth tools
             </CardDescription>

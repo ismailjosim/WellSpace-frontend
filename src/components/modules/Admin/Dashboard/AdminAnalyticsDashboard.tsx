@@ -14,13 +14,11 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { format } from "date-fns";
 import {
   Activity,
   Banknote,
   CalendarClock,
-  CircleDollarSign,
   CreditCard,
   Star,
   Stethoscope,
@@ -122,11 +120,7 @@ const formatEnum = (value?: string) =>
   value ? value.replaceAll("_", " ") : "Unknown";
 
 const formatCurrency = (value: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value || 0);
+  `৳${Number(value || 0).toLocaleString("en-BD", { maximumFractionDigits: 0 })}`;
 
 const getDateLabel = (value: string, granularity: string) => {
   const date = new Date(value);
@@ -210,24 +204,41 @@ export default function AdminAnalyticsDashboard({
             Platform operations, revenue, appointments, and provider quality.
           </p>
         </div>
-        <Tabs value={activeRange} className="w-full lg:w-auto">
-          <TabsList className="w-full grid grid-cols-4 lg:w-fit">
-            <TabsTrigger value="7" asChild>
-              <Link href="/admin/dashboard?range=7">7d</Link>
-            </TabsTrigger>
-            <TabsTrigger value="30" asChild>
-              <Link href="/admin/dashboard?range=30">30d</Link>
-            </TabsTrigger>
-            <TabsTrigger value="90" asChild>
-              <Link href="/admin/dashboard?range=90&granularity=week">90d</Link>
-            </TabsTrigger>
-            <TabsTrigger value="365" asChild>
-              <Link href="/admin/dashboard?range=365&granularity=month">
-                1y
+        <nav
+          aria-label="Analytics time range"
+          className="inline-grid w-full grid-cols-4 rounded-lg bg-muted p-1 lg:w-fit"
+        >
+          {[
+            { value: "7", label: "7d", href: "/admin/dashboard?range=7" },
+            { value: "30", label: "30d", href: "/admin/dashboard?range=30" },
+            {
+              value: "90",
+              label: "90d",
+              href: "/admin/dashboard?range=90&granularity=week",
+            },
+            {
+              value: "365",
+              label: "1y",
+              href: "/admin/dashboard?range=365&granularity=month",
+            },
+          ].map((rangeOption) => {
+            const isActive = activeRange === rangeOption.value;
+            return (
+              <Link
+                key={rangeOption.value}
+                href={rangeOption.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "bg-background text-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {rangeOption.label}
               </Link>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+            );
+          })}
+        </nav>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -247,7 +258,7 @@ export default function AdminAnalyticsDashboard({
           title="Period Revenue"
           value={formatCurrency(data.periodRevenue)}
           description={`${data.paymentCount.toLocaleString()} payment records in selected range`}
-          icon={CircleDollarSign}
+          icon={Banknote}
         />
         <MetricCard
           title="All-Time Revenue"
@@ -267,38 +278,44 @@ export default function AdminAnalyticsDashboard({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer
-              config={appointmentChartConfig}
-              className="h-80 w-full"
-            >
-              <AreaChart
-                accessibilityLayer
-                data={data.barChartData.map((item) => ({
-                  ...item,
-                  label: getDateLabel(item.month, data.dateRange.granularity),
-                }))}
-                margin={{ left: 0, right: 16 }}
+            {data.barChartData.length === 0 || data.appointmentCount === 0 ? (
+              <div className="flex h-80 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">
+                No appointments recorded in this period.
+              </div>
+            ) : (
+              <ChartContainer
+                config={appointmentChartConfig}
+                className="h-80 w-full"
               >
-                <CartesianGrid vertical={false} />
-                <XAxis
-                  dataKey="label"
-                  tickLine={false}
-                  axisLine={false}
-                  tickMargin={8}
-                  minTickGap={24}
-                />
-                <YAxis tickLine={false} axisLine={false} width={32} />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Area
-                  dataKey="count"
-                  type="monotone"
-                  fill="var(--color-count)"
-                  fillOpacity={0.18}
-                  stroke="var(--color-count)"
-                  strokeWidth={2}
-                />
-              </AreaChart>
-            </ChartContainer>
+                <AreaChart
+                  accessibilityLayer
+                  data={data.barChartData.map((item) => ({
+                    ...item,
+                    label: getDateLabel(item.month, data.dateRange.granularity),
+                  }))}
+                  margin={{ left: 0, right: 16 }}
+                >
+                  <CartesianGrid vertical={false} />
+                  <XAxis
+                    dataKey="label"
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    minTickGap={24}
+                  />
+                  <YAxis tickLine={false} axisLine={false} width={32} />
+                  <ChartTooltip content={<ChartTooltipContent />} />
+                  <Area
+                    dataKey="count"
+                    type="monotone"
+                    fill="var(--color-count)"
+                    fillOpacity={0.18}
+                    stroke="var(--color-count)"
+                    strokeWidth={2}
+                  />
+                </AreaChart>
+              </ChartContainer>
+            )}
           </CardContent>
         </Card>
 
@@ -308,29 +325,38 @@ export default function AdminAnalyticsDashboard({
             <CardDescription>Current selected period</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={statusChartConfig} className="h-80 w-full">
-              <PieChart accessibilityLayer>
-                <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-                <Pie
-                  data={data.pieChartData.map((item) => ({
-                    name: formatEnum(item.status),
-                    count: item.count,
-                  }))}
-                  dataKey="count"
-                  nameKey="name"
-                  innerRadius={62}
-                  outerRadius={102}
-                  paddingAngle={3}
-                >
-                  {data.pieChartData.map((item, index) => (
-                    <Cell
-                      key={`${item.status}-${index}`}
-                      fill={pieColors[index % pieColors.length]}
-                    />
-                  ))}
-                </Pie>
-              </PieChart>
-            </ChartContainer>
+            {data.pieChartData.length === 0 || data.appointmentCount === 0 ? (
+              <div className="flex h-80 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">
+                No appointment status data in this period.
+              </div>
+            ) : (
+              <ChartContainer
+                config={statusChartConfig}
+                className="h-80 w-full"
+              >
+                <PieChart accessibilityLayer>
+                  <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+                  <Pie
+                    data={data.pieChartData.map((item) => ({
+                      name: formatEnum(item.status),
+                      count: item.count,
+                    }))}
+                    dataKey="count"
+                    nameKey="name"
+                    innerRadius={62}
+                    outerRadius={102}
+                    paddingAngle={3}
+                  >
+                    {data.pieChartData.map((item, index) => (
+                      <Cell
+                        key={`${item.status}-${index}`}
+                        fill={pieColors[index % pieColors.length]}
+                      />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ChartContainer>
+            )}
           </CardContent>
         </Card>
       </div>
@@ -349,7 +375,7 @@ export default function AdminAnalyticsDashboard({
               <BarChart
                 accessibilityLayer
                 data={data.userRoleDistribution.map((item) => ({
-                  role:
+                  roleLabel:
                     item.role === "SHOP_MANAGER"
                       ? "SHOP MGR"
                       : item.role === "SHOP_ASSISTANT"
@@ -359,7 +385,7 @@ export default function AdminAnalyticsDashboard({
                 }))}
               >
                 <CartesianGrid vertical={false} />
-                <XAxis dataKey="role" tickLine={false} axisLine={false} />
+                <XAxis dataKey="roleLabel" tickLine={false} axisLine={false} />
                 <YAxis tickLine={false} axisLine={false} width={32} />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <Bar dataKey="count" fill="var(--color-count)" radius={4} />

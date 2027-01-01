@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "../ui/sheet";
 import UserLogout from "./UserLogout";
 import { ThemeToggle } from "../theme-toggle";
 import { BrandLogo } from "./BrandLogo";
+import { PublicNavLinks } from "./PublicNavLinks";
 
 const PublicNavbar = async () => {
   const navItems = [
@@ -27,23 +28,11 @@ const PublicNavbar = async () => {
 
         {/* Desktop Nav Items */}
         <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
-          {navItems.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-all duration-200"
-            >
-              {link.label}
-            </Link>
-          ))}
-          {accessToken && (
-            <Link
-              href="/dashboard"
-              className="px-3 py-1.5 rounded-full text-primary font-semibold hover:bg-primary/10 transition-all duration-200"
-            >
-              Dashboard
-            </Link>
-          )}
+          <PublicNavLinks
+            items={navItems}
+            isAuthenticated={Boolean(accessToken)}
+            variant="desktop"
+          />
         </nav>
 
         {/* Right Actions */}
@@ -73,29 +62,17 @@ const PublicNavbar = async () => {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[300px] sm:w-[380px] p-6 glass-panel border-l border-border/50"
+              className="w-[300px] sm:w-[380px] p-6 bg-background text-foreground border-l border-border shadow-2xl"
             >
               <SheetTitle className="text-lg font-bold">
                 <BrandLogo href="/" textSize="md" />
               </SheetTitle>
               <nav className="flex flex-col space-y-2 mt-8">
-                {navItems.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="flex items-center px-4 py-2.5 rounded-xl text-base font-medium text-foreground hover:bg-accent/60 hover:text-primary transition-all"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                {accessToken && (
-                  <Link
-                    href="/dashboard"
-                    className="flex items-center px-4 py-2.5 rounded-xl text-base font-semibold text-primary hover:bg-primary/10 transition-all"
-                  >
-                    Go to Dashboard
-                  </Link>
-                )}
+                <PublicNavLinks
+                  items={navItems}
+                  isAuthenticated={Boolean(accessToken)}
+                  variant="mobile"
+                />
                 <div className="border-t border-border/60 pt-4 mt-4">
                   {accessToken ? (
                     <UserLogout />

@@ -21,36 +21,36 @@ export const dynamic = "force-static";
 
 export default function AboutPage() {
   const stats = [
-    { label: "Verified Specialists", value: "500+" },
-    { label: "Successful Consultations", value: "25,000+" },
-    { label: "Patient Satisfaction", value: "98.4%" },
-    { label: "Clinical Specialties", value: "35+" },
+    { label: "User Roles", value: "5" },
+    { label: "Core Workflows", value: "Video + Rx" },
+    { label: "Payment Modes", value: "Stripe / COD" },
+    { label: "Build Status", value: "Live Web App" },
   ];
 
   const values = [
     {
       icon: ShieldCheck,
-      title: "100% Verified Practitioners",
+      title: "Admin-Reviewed Profiles",
       description:
-        "Every doctor on WellSpace undergoes rigorous credentialing with medical licensing boards before treating patients.",
+        "Doctor accounts support medical license metadata, specialty tagging, and admin approval workflows before listing publicly.",
     },
     {
       icon: Lock,
-      title: "Bank-Grade Health Privacy",
+      title: "Role-Based Security",
       description:
-        "Your clinical records, prescriptions, and consultation history are safeguarded with HIPAA-compliant end-to-end encryption.",
+        "Access to records and prescriptions is restricted with HTTP-only JWT cookies, separate MFA/reset secrets, and server-side ownership checks.",
     },
     {
       icon: Clock,
-      title: "Care Without Delays",
+      title: "Streamlined Scheduling",
       description:
-        "Connect with top-rated medical specialists from home or on the go without waiting in crowded clinic queues.",
+        "Patients browse published doctor availability, reserve time slots, and manage bookings without crowded waiting rooms.",
     },
     {
       icon: HeartPulse,
-      title: "Holistic Care Ecosystem",
+      title: "Integrated Care Ecosystem",
       description:
-        "Seamless continuity from instant video consults to digital prescription fulfillment and preventative health plans.",
+        "Combines WebRTC consultations, digital prescriptions, health records, and an online medicine catalog in one TypeScript stack.",
     },
   ];
 

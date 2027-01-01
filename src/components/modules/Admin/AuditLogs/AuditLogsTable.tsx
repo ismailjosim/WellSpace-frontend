@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { IAuditLog } from "@/services/admin/audit.service";
+import {
+  exportAuditLogsCsv,
+  IAuditLog,
+} from "@/services/admin/audit.service";
+import { formatDateTime } from "@/lib/formatters.ts";
 import {
   Table,
   TableBody,
@@ -55,20 +59,14 @@ export default function AuditLogsTable({ logs, meta }: AuditLogsTableProps) {
   const handleExportCsv = async () => {
     try {
       setIsExporting(true);
-      const BACKEND_API_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL;
-      if (!BACKEND_API_URL) {
-        throw new Error("NEXT_PUBLIC_BACKEND_API_URL is not configured");
-      }
-      const res = await fetch(
-        `${BACKEND_API_URL}/admin/audit-logs/export-csv`,
-        {
-          credentials: "include",
-        },
-      );
-      if (!res.ok) {
+      const csvText = await exportAuditLogsCsv({
+        userRole: selectedRole === "ALL" ? undefined : selectedRole,
+        searchTerm: searchTerm || undefined,
+      });
+      if (!csvText) {
         throw new Error("Export failed");
       }
-      const blob = await res.blob();
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -165,7 +163,7 @@ export default function AuditLogsTable({ logs, meta }: AuditLogsTableProps) {
               filteredLogs.map((log) => (
                 <TableRow key={log.id} className="hover:bg-muted/30">
                   <TableCell className="text-xs font-mono text-muted-foreground whitespace-nowrap">
-                    {new Date(log.createdAt).toLocaleString()}
+                    {formatDateTime(log.createdAt)}
                   </TableCell>
                   <TableCell>
                     <div className="flex flex-col">

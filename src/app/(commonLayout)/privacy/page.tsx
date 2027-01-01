@@ -18,9 +18,9 @@ export default function PrivacyPolicyPage() {
   const securityPillars = [
     {
       icon: Lock,
-      title: "AES-256 Encryption at Rest",
+      title: "Managed Cloud Hosting & Transport Security",
       description:
-        "All patient medical histories, clinical prescriptions, and diagnostic uploads are encrypted at rest using AES-256 with managed KMS keys.",
+        "Application traffic travels over HTTPS/TLS, and stored data relies on the hosting database provider's default encryption and backup controls.",
     },
     {
       icon: KeyRound,
@@ -73,8 +73,7 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong>Payment Metadata:</strong> Transaction IDs, card brand,
               and last 4 digits (full card credentials are tokenized directly by
-              PCI-DSS Level 1 Stripe / SSLCommerz gateways; WellSpace never
-              stores raw card numbers).
+              Stripe checkout; WellSpace never stores raw card numbers).
             </li>
           </ul>
         </>
@@ -129,7 +128,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <p className="mt-2">
             Non-clinical diagnostic staging uploads or draft notes may be
-            deleted at any time upon verified patient request.
+            deleted at any time upon an authenticated patient request.
           </p>
         </>
       ),
@@ -187,7 +186,7 @@ export default function PrivacyPolicyPage() {
           <div className="pt-2 flex items-center justify-center gap-3 text-xs text-muted-foreground">
             <span>Last updated: November 1, 2026</span>
             <span>•</span>
-            <span>Standard: HIPAA / GDPR Aligned</span>
+            <span>Telehealth Privacy Notice</span>
             <span>•</span>
             <span className="text-primary font-medium">
               Zero Data Monetization

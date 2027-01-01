@@ -1,7 +1,7 @@
 import { getConsultationSession } from "@/services/consultation/consultation.service";
 import LiveConsultationRoom from "@/components/modules/Consultation/LiveConsultationRoom";
 import { getCookie } from "@/services/auth/tokenHandlers";
-import { jwtDecode } from "jwt-decode";
+import { verifyAccessToken } from "@/lib/JWTHandlers";
 import { redirect } from "next/navigation";
 
 interface ConsultationRoomPageProps {
@@ -11,12 +11,6 @@ interface ConsultationRoomPageProps {
 }
 
 export const dynamic = "force-dynamic";
-
-interface DecodedToken {
-  role?: string;
-  userId?: string;
-  email?: string;
-}
 
 export default async function ConsultationRoomPage({
   params,
@@ -28,15 +22,13 @@ export default async function ConsultationRoomPage({
     redirect(`/login?redirect=/consultation/room/${appointmentId}`);
   }
 
-  let userRole: "PATIENT" | "DOCTOR" = "PATIENT";
-  try {
-    const decoded = jwtDecode<DecodedToken>(accessToken);
-    if (decoded?.role === "DOCTOR") {
-      userRole = "DOCTOR";
-    }
-  } catch {
-    // default to PATIENT
+  const verified = await verifyAccessToken(accessToken);
+  if (!verified.success || !verified.payload) {
+    redirect(`/login?redirect=/consultation/room/${appointmentId}`);
   }
+
+  const userRole: "PATIENT" | "DOCTOR" =
+    verified.payload.role === "DOCTOR" ? "DOCTOR" : "PATIENT";
 
   const res = await getConsultationSession(appointmentId);
 

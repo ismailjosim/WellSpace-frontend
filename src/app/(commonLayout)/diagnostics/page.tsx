@@ -23,38 +23,57 @@ const services = [
   {
     icon: Activity,
     title: "Blood Tests",
-    description: "CBC, lipid profile, diabetes screening.",
-    tests: "50+ tests",
+    description: "CBC, lipid profile, and glucose screening panels.",
+    badge: "Planned Module",
   },
   {
     icon: Heart,
     title: "Cardiac Tests",
-    description: "ECG, echo, stress tests, cardiac markers.",
-    tests: "15+ tests",
+    description: "ECG, echocardiography, and cardiac marker bookings.",
+    badge: "Planned Module",
   },
   {
     icon: Brain,
     title: "Imaging",
-    description: "X-ray, MRI, CT scan, ultrasound.",
-    tests: "20+ tests",
+    description: "X-ray, MRI, CT scan, and ultrasound referrals.",
+    badge: "Planned Module",
   },
   {
     icon: Microscope,
     title: "Pathology",
-    description: "Urine, stool, culture tests, biopsies.",
-    tests: "40+ tests",
+    description: "Urine, stool, culture, and lab pathology workflows.",
+    badge: "Planned Module",
   },
   {
     icon: Bone,
     title: "Radiology",
-    description: "Bone density and specialized imaging.",
-    tests: "10+ tests",
+    description: "Bone density and specialized diagnostic imaging.",
+    badge: "Planned Module",
   },
   {
     icon: FileText,
     title: "Health Packages",
-    description: "Preventive health checkup packages.",
-    tests: "8 packages",
+    description: "Bundled preventive screening checklists.",
+    badge: "Planned Module",
+  },
+];
+
+const plannedHighlights = [
+  {
+    title: "Partner Lab Directory",
+    desc: "Compare participating diagnostic centers by location and test category.",
+  },
+  {
+    title: "Sample Collection Scheduling",
+    desc: "Request clinic drop-in or home collection time slots directly online.",
+  },
+  {
+    title: "Dashboard Report Storage",
+    desc: "Attach completed PDF lab results to patient records for doctor review.",
+  },
+  {
+    title: "Upfront BDT Pricing",
+    desc: "Display clear package pricing before any booking is confirmed.",
   },
 ];
 
@@ -69,8 +88,8 @@ export default function DiagnosticsPage() {
           Diagnostic Services
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Book diagnostic tests online and receive reports digitally from
-          trusted lab partners.
+          Diagnostic test booking and digital lab report integration are
+          scheduled for an upcoming release.
         </p>
       </div>
 
@@ -90,7 +109,7 @@ export default function DiagnosticsPage() {
                 <CardDescription>{service.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <Badge variant="secondary">{service.tests}</Badge>
+                <Badge variant="secondary">{service.badge}</Badge>
               </CardContent>
             </Card>
           );
@@ -101,25 +120,17 @@ export default function DiagnosticsPage() {
         <CardContent className="p-8">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold mb-6 text-center">
-              Why Choose WellSpace Diagnostics?
+              Planned Diagnostics Capabilities
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[
-                "Accredited lab partners",
-                "Home sample collection",
-                "Digital reports in your dashboard",
-                "Affordable package pricing",
-              ].map((item) => (
-                <div key={item} className="flex gap-3">
+              {plannedHighlights.map((item) => (
+                <div key={item.title} className="flex gap-3">
                   <div className="shrink-0 w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">
                     ✓
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-1">{item}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Built to connect your diagnostic journey with
-                      consultations and health records.
-                    </p>
+                    <h3 className="font-semibold mb-1">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </div>
                 </div>
               ))}

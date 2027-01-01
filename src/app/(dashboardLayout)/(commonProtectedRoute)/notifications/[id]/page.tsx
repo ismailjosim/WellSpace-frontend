@@ -1,4 +1,6 @@
 import { getSingleNotification } from "@/services/notification/notification.server";
+import { getUserInfo } from "@/services/auth/getUserInfo";
+import { formatDateTime, formatDoctorName } from "@/lib/formatters.ts";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -25,7 +27,10 @@ export default async function NotificationDetailPage({
   params,
 }: NotificationDetailPageProps) {
   const { id } = await params;
-  const result = await getSingleNotification(id);
+  const [result, userInfo] = await Promise.all([
+    getSingleNotification(id),
+    getUserInfo(),
+  ]);
 
   if (!result?.success || !result?.data) {
     notFound();
@@ -33,6 +38,7 @@ export default async function NotificationDetailPage({
 
   const notification = result.data;
   const appointment = notification.appointment;
+  const role = (userInfo?.role || "").toUpperCase();
 
   const getTypeIcon = (type: string) => {
     switch (type) {
@@ -49,6 +55,13 @@ export default async function NotificationDetailPage({
   };
 
   const getDeepLink = () => {
+    if (role === "DOCTOR") return "/doctor/dashboard/appointments";
+    if (role === "ADMIN" || role === "SUPER_ADMIN") {
+      return "/admin/dashboard/appointments-management";
+    }
+    if (role === "SHOP_MANAGER" || role === "SHOP_ASSISTANT") {
+      return "/shop/dashboard/orders";
+    }
     if (notification.appointmentId) {
       return `/dashboard/my-appointments/${notification.appointmentId}`;
     }
@@ -90,10 +103,7 @@ export default async function NotificationDetailPage({
                 </Badge>
                 <span className="text-xs text-muted-foreground flex items-center gap-1">
                   <Clock className="h-3 w-3" />
-                  {new Date(notification.createdAt).toLocaleString("en-US", {
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                  })}
+                  {formatDateTime(notification.createdAt)}
                 </span>
               </div>
               <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
@@ -130,7 +140,7 @@ export default async function NotificationDetailPage({
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">
-                        Dr. {appointment.doctor.name}
+                        {formatDoctorName(appointment.doctor.name)}
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {appointment.doctor.designation || "Specialist"}
@@ -147,21 +157,7 @@ export default async function NotificationDetailPage({
                         Scheduled Date & Time
                       </p>
                       <p className="font-medium text-foreground">
-                        {new Date(
-                          appointment.schedule.startDateTime,
-                        ).toLocaleDateString("en-US", {
-                          weekday: "short",
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })}{" "}
-                        at{" "}
-                        {new Date(
-                          appointment.schedule.startDateTime,
-                        ).toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
+                        {formatDateTime(appointment.schedule.startDateTime)} UTC
                       </p>
                     </div>
                   </div>
